@@ -1,0 +1,11 @@
+---
+import type { PhotoCredit } from '@/data/photo-credits';
+
+interface Props {
+  credit: PhotoCredit;
+}
+
+const { author, href, license } = Astro.props.credit;
+---
+
+<span>© <a href={href}>{author}</a>, <a href={license.href}>{license.name}</a></span>

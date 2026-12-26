@@ -1,0 +1,207 @@
+---
+import NewsList from '@/components/ui/NewsList.astro';
+import { latestByTopic, newsArticles, newsTopics } from '@/data/news';
+import type { NewsArticle } from '@/data/types';
+import { formatDate, getCopy, localePath, localeStaticPaths, toLocale } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+export const getStaticPaths = () =>
+  localeStaticPaths().flatMap(({ params }) =>
+    newsArticles.map((article) => ({
+      params: { ...params, slug: article.slug },
+      props: { article },
+    })),
+  );
+
+interface Props {
+  article: NewsArticle;
+}
+
+const { article } = Astro.props;
+const locale = toLocale(Astro.params.locale);
+const { news } = getCopy(locale);
+const title = article.title[locale];
+const related = latestByTopic(article.topic, 4)
+  .filter(({ slug }) => slug !== article.slug)
+  .slice(0, 3);
+---
+
+<BaseLayout
+  locale={locale}
+  title={title}
+  description={(locale === 'en' ? article.summaryEn : article.excerpt) || title}
+>
+  <div class="progress" aria-hidden="true"></div>
+  <article class="container">
+    <a class="text-link" href={localePath(locale, '/kabar/')}>{news.back}</a>
+    <h1>{title}</h1>
+    <p class="meta">
+      <time datetime={article.date}>{formatDate(locale, article.date)}</time>
+      <span>{newsTopics[article.topic][locale]}</span>
+    </p>
+
+    {
+      locale === 'en' && article.summaryEn && (
+        <section class="summary">
+          <h2>{news.summaryTitle}</h2>
+          <p>{article.summaryEn}</p>
+        </section>
+      )
+    }
+
+    {
+      article.photos.length > 0 && (
+        <div class="photos" data-count={article.photos.length}>
+          {article.photos.map(({ src, width, height }, index) => (
+            <img
+              src={src}
+              width={width}
+              height={height}
+              alt={news.photoAlt(title, index + 1)}
+              loading={index === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+            />
+          ))}
+        </div>
+      )
+    }
+
+    <div class="body">
+      {
+        article.body.length > 0 ? (
+          <>
+            {news.originalNote && <p class="source-note">{news.originalNote}</p>}
+            <div lang="id">
+              {article.body.map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
+            </div>
+          </>
+        ) : (
+          <p>{news.noBody}</p>
+        )
+      }
+      <p><a class="text-link" href={article.sourceUrl}>{news.source}</a></p>
+    </div>
+  </article>
+
+  {
+    related.length > 0 && (
+      <section class="container related">
+        <h2>{news.related}</h2>
+        <NewsList locale={locale} articles={related} />
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  /* Garis tipis di bawah kepala halaman yang memanjang seiring artikel dibaca. */
+  .progress {
+    display: none;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .progress {
+      position: sticky;
+      z-index: 9;
+      top: var(--header-height);
+      display: block;
+      height: 3px;
+      background: var(--accent-text);
+      transform-origin: left;
+      /* Ditulis terpisah: pemampat CSS merusak singkatan `animation` yang memakai timeline. */
+      animation-name: read;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll();
+    }
+  }
+
+  @keyframes read {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  article {
+    max-width: 58rem;
+    padding-top: clamp(2rem, 5vw, 4rem);
+  }
+
+  h1 {
+    margin-top: 1.25rem;
+    font-size: clamp(2.25rem, 1.7rem + 2.6vw, 4rem);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+    margin-top: 1rem;
+    color: var(--ink-soft);
+  }
+
+  .summary {
+    max-width: 42rem;
+    margin-top: 2rem;
+    font-size: var(--step-lead);
+    line-height: 1.5;
+  }
+
+  .summary h2 {
+    margin-bottom: 0.25rem;
+    font-size: var(--step-h3);
+  }
+
+  .photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .photos img {
+    width: 100%;
+    height: 100%;
+    max-height: 34rem;
+    border-radius: var(--radius);
+    background: var(--surface-sunken);
+    object-fit: cover;
+  }
+
+  /* Jumlah ganjil: foto pertama melebar supaya barisnya penuh. */
+  .photos[data-count='1'] img,
+  .photos[data-count='3'] img:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .photos[data-count='1'] img {
+    max-height: 42rem;
+    object-fit: contain;
+  }
+
+  .body {
+    max-width: 42rem;
+    margin-top: 2rem;
+  }
+
+  .body p + p,
+  .body > * + * {
+    margin-top: 1.125rem;
+  }
+
+  .body p {
+    overflow-wrap: anywhere;
+  }
+
+  .related {
+    max-width: 58rem;
+    padding-block: var(--section-space);
+  }
+
+  .related h2 {
+    margin-bottom: 1.5rem;
+    font-size: clamp(1.75rem, 1.5rem + 1vw, 2.5rem);
+  }
+</style>

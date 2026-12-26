@@ -1,0 +1,327 @@
+---
+import englishClass from '@/assets/photos/english-class.jpg';
+import shuttle from '@/assets/photos/shuttle.jpg';
+import takjilMarket from '@/assets/photos/takjil-market.jpg';
+import traditionalDress from '@/assets/photos/traditional-dress.jpg';
+import visitorsTasting from '@/assets/photos/visitors-tasting.jpg';
+import Button from '@/components/ui/Button.astro';
+import NewsList from '@/components/ui/NewsList.astro';
+import PageIntro from '@/components/ui/PageIntro.astro';
+import Photo from '@/components/ui/Photo.astro';
+import { attractions, tourPackages } from '@/data/attractions';
+import { newsArticles } from '@/data/news';
+import type { Localized } from '@/data/types';
+import { getCopy, localePath, localeStaticPaths, toLocale } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import type { ImageMetadata } from 'astro';
+
+export const getStaticPaths = localeStaticPaths;
+
+const locale = toLocale(Astro.params.locale);
+const { explore, nav } = getCopy(locale);
+
+const storySlugs = [
+  'agen-travel-jawa-bali-berkenalan-dengan-tingkir-lor',
+  'turis-asing-belajar-membuat-tempe',
+  'pelajar-empat-negara-tinggal-dan-berkegiatan-bersama-warga',
+];
+const stories = newsArticles.filter(({ slug }) => storySlugs.includes(slug));
+
+const gallery: { image: ImageMetadata; caption: Localized }[] = [
+  {
+    image: visitorsTasting,
+    caption: { id: 'Mencicipi tahu dan perkedel hangat.', en: 'Trying warm tofu and fritters.' },
+  },
+  {
+    image: englishClass,
+    caption: {
+      id: 'Kelas bahasa Inggris bersama pelajar mancanegara, 2019.',
+      en: 'An English class with visiting students, 2019.',
+    },
+  },
+  {
+    image: shuttle,
+    caption: { id: 'Kereta wisata membawa agen travel, 2022.', en: 'Travel agents on the shuttle, 2022.' },
+  },
+  {
+    image: traditionalDress,
+    caption: { id: 'Penari di Gelar Seni Budaya, 2022.', en: 'Dancers at the arts day, 2022.' },
+  },
+  {
+    image: takjilMarket,
+    caption: { id: 'Pasar takjil saat Ramadan.', en: 'The Ramadan snack market.' },
+  },
+];
+---
+
+<BaseLayout locale={locale} title={nav.explore} description={explore.lead}>
+  <PageIntro title={explore.title} lead={explore.lead} />
+
+  {
+    attractions.map(({ id, title, paragraphs, places, photos }) => (
+      <section class="container attraction" id={id}>
+        <div class="photos">
+          <Photo
+            image={photos[0].image}
+            alt={photos[0].alt[locale]}
+            ratio="4 / 3"
+            sizes="(max-width: 56rem) 100vw, 38rem"
+            eager={id === 'nature'}
+          />
+          <Photo
+            image={photos[1].image}
+            alt={photos[1].alt[locale]}
+            caption={photos[1].caption?.[locale]}
+            credit={photos[1].credit}
+            ratio="1 / 1"
+            sizes="(max-width: 56rem) 45vw, 17rem"
+          />
+        </div>
+        <div class="text">
+          <h2>{title[locale]}</h2>
+          {paragraphs[locale].map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+          <ul>
+            {places[locale].map((place) => (
+              <li>{place}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="section section--band">
+    <div class="container packages">
+      <div>
+        <h2>{explore.packagesTitle}</h2>
+        <p class="lead">{explore.packagesLead}</p>
+        <h3>{explore.priceTitle}</h3>
+        <p class="price">{explore.priceText}</p>
+        <Button href={localePath(locale, '/kunjungan/')}>{nav.visit}</Button>
+      </div>
+      <ul>
+        {
+          tourPackages.map(({ name, description }) => (
+            <li>
+              <h3>{name}</h3>
+              <p>{description[locale]}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>{explore.galleryTitle}</h2>
+      <ul class="gallery">
+        {
+          gallery.map(({ image, caption }) => (
+            <li>
+              <Photo
+                image={image}
+                alt={caption[locale]}
+                caption={caption[locale]}
+                ratio="4 / 3"
+                sizes="(max-width: 40rem) 100vw, (max-width: 64rem) 50vw, 36rem"
+              />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container stories">
+      <h2>{explore.storiesTitle}</h2>
+      <NewsList locale={locale} articles={stories} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .attraction {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 2rem clamp(2rem, 5vw, 5rem);
+    align-items: center;
+    padding-block: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .attraction:nth-of-type(even) {
+    grid-template-columns: 5fr 7fr;
+  }
+
+  .attraction:nth-of-type(even) .photos {
+    order: 1;
+  }
+
+  .photos {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+  }
+
+  /* Foto kedua menumpuk di sudut foto utama, seperti tambalan kain. */
+  .photos > :global(:first-child) {
+    grid-area: 1 / 1 / 2 / 12;
+  }
+
+  .photos > :global(:last-child) {
+    z-index: 1;
+    grid-area: 1 / 9 / 3 / 13;
+    align-self: end;
+    margin-bottom: -2.5rem;
+    border: 6px solid var(--bg);
+    border-radius: calc(var(--radius) + 6px);
+    background: var(--bg);
+  }
+
+  .attraction h2 {
+    font-size: clamp(1.875rem, 1.5rem + 1.6vw, 2.875rem);
+  }
+
+  .text p {
+    margin-top: 1rem;
+    color: var(--ink-soft);
+  }
+
+  .text ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin-top: 1.25rem;
+    font-weight: 600;
+  }
+
+  .text li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .text li::before {
+    content: '';
+    width: 0.875rem;
+    border-top: 2px solid var(--accent-text);
+  }
+
+  .section--band {
+    margin-top: var(--section-space);
+  }
+
+  .packages {
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    gap: 3rem clamp(2rem, 6vw, 6rem);
+  }
+
+  .packages .lead {
+    margin-block: 1.25rem 2.5rem;
+  }
+
+  .price {
+    margin-block: 0.5rem 2rem;
+    color: var(--band-soft);
+  }
+
+  .packages li {
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--band-line);
+  }
+
+  .packages li:first-child {
+    padding-top: 0;
+  }
+
+  .packages li h3 {
+    font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  }
+
+  .packages li p {
+    margin-top: 0.5rem;
+    color: var(--band-soft);
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 2rem 1.25rem;
+    margin-top: 2.5rem;
+  }
+
+  .gallery li {
+    grid-column: span 2;
+  }
+
+  .gallery li:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+
+  .stories h2 {
+    margin-bottom: 2rem;
+  }
+
+  /* Di HP keterangan foto kedua pindah ke ruang kosong di sampingnya. */
+  @media (max-width: 40rem) {
+    .photos > :global(:first-child) {
+      grid-column-end: 13;
+    }
+
+    .photos > :global(:last-child) {
+      display: grid;
+      grid-area: 2 / 1 / 3 / 13;
+      grid-template-columns: minmax(0, 1fr) 42%;
+      gap: 1rem;
+      align-items: end;
+      margin-block: -3.5rem 0;
+      border: 0;
+      background: none;
+      pointer-events: none;
+    }
+
+    .photos > :global(:last-child > .frame) {
+      grid-column: 2;
+      border: 5px solid var(--bg);
+      border-radius: calc(var(--radius) + 5px);
+    }
+
+    .photos > :global(:last-child > figcaption) {
+      grid-area: 1 / 1;
+      margin: 0;
+      pointer-events: auto;
+    }
+  }
+
+  @media (max-width: 56rem) {
+    .attraction,
+    .attraction:nth-of-type(even),
+    .packages {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .attraction:nth-of-type(even) .photos {
+      order: 0;
+    }
+
+    .text {
+      margin-top: 1.5rem;
+    }
+
+    .gallery {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .gallery li,
+    .gallery li:nth-child(-n + 2) {
+      grid-column: span 1;
+    }
+
+    .gallery li:first-child {
+      grid-column: span 2;
+    }
+  }
+</style>

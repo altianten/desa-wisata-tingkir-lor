@@ -1,0 +1,25 @@
+---
+import HamletMap from '@/components/home/HamletMap.astro';
+import Hero from '@/components/home/Hero.astro';
+import LatestNews from '@/components/home/LatestNews.astro';
+import Makers from '@/components/home/Makers.astro';
+import Slogan from '@/components/home/Slogan.astro';
+import Tour from '@/components/home/Tour.astro';
+import VisitTeaser from '@/components/home/VisitTeaser.astro';
+import { localeStaticPaths, toLocale } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+export const getStaticPaths = localeStaticPaths;
+
+const locale = toLocale(Astro.params.locale);
+---
+
+<BaseLayout locale={locale}>
+  <Hero locale={locale} />
+  <Slogan locale={locale} />
+  <Tour locale={locale} />
+  <HamletMap locale={locale} />
+  <Makers locale={locale} />
+  <LatestNews locale={locale} />
+  <VisitTeaser locale={locale} />
+</BaseLayout>

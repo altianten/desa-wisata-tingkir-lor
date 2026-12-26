@@ -1,0 +1,94 @@
+---
+/** Diagram batang tegak per tahun; angkanya tertulis di atas tiap batang. */
+import { formatNumber, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  years: { year: number; value: number }[];
+}
+
+const { locale, title, years } = Astro.props;
+const largest = Math.max(...years.map(({ value }) => value));
+---
+
+<figure>
+  <figcaption>{title}</figcaption>
+  <dl style={{ '--columns': years.length }}>
+    {
+      years.map(({ year, value }) => (
+        <div>
+          <dt>{year}</dt>
+          <dd style={{ '--share': value / largest }}>
+            <span>{formatNumber(locale, value)}</span>
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+</figure>
+
+<style>
+  figcaption {
+    margin-bottom: 1.25rem;
+    font-weight: 650;
+    line-height: 1.35;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: repeat(var(--columns), minmax(0, 5rem));
+    gap: clamp(0.5rem, 1.2vw, 1rem);
+  }
+
+  dl > div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  dt {
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--line);
+    color: var(--ink-soft);
+    font-size: var(--step-small);
+  }
+
+  dd {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: 15rem;
+    font-size: clamp(0.875rem, 0.8rem + 0.3vw, 1rem);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  dd::after {
+    content: '';
+    /* Sisakan satu baris untuk angka di atas batang tertinggi. */
+    height: calc((100% - 2rem) * var(--share));
+    margin-top: 0.375rem;
+    border-radius: 3px 3px 0 0;
+    background: var(--highlight);
+    transform-origin: bottom;
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      dd::after {
+        /* Ditulis terpisah: pemampat CSS merusak singkatan `animation` yang memakai timeline. */
+        animation-name: grow;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 20% cover 45%;
+      }
+    }
+  }
+
+  @keyframes grow {
+    from {
+      transform: scaleY(0);
+    }
+  }
+</style>

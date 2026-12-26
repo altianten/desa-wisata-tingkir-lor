@@ -1,0 +1,98 @@
+/*
+ * Tiga warna, diambil dari sawah dan rumah jahit Tingkir Lor:
+ *   nila    biru tua pewarna kain   → teks dan bidang gelap (--ink, --band)
+ *   padi    hijau daun padi         → tautan, garis rute, data (--accent-text, --bar)
+ *   kunyit  kuning cerah            → aksen: tombol, angka penting (--accent, --highlight)
+ * Latarnya gading. Warna kain (--cloth-*) hanya untuk ilustrasi, tidak untuk teks.
+ * Oranye dan merah tidak dipakai.
+ */
+:root {
+  color-scheme: light;
+
+  --bg: #f8f7f2;
+  --surface: #ffffff;
+  --surface-sunken: #ecebe3;
+  --ink: #14233f;
+  --ink-soft: #4c596f;
+  --line: #dcdbd1;
+
+  --accent: #f7cf3f;
+  --accent-ink: #14233f;
+  --accent-hover: #ffde6b;
+  --accent-text: #2b6b3d;
+
+  --band: #132848;
+  --band-ink: #f4f4ec;
+  --band-soft: #b9c6d8;
+  --band-link: #b7d88a;
+  --band-line: #334a70;
+  --highlight: #f7cf3f;
+
+  --bar: #4d8458;
+  --bar-track: #e4e4da;
+
+  --rider: #15233b;
+
+  /* Warna kain perca untuk hiasan, bukan untuk teks. */
+  --cloth-plain: #ebe6d3;
+  --cloth-sky: #b3cbe0;
+  --cloth-indigo: #2f5288;
+  --cloth-water: #9cc5c8;
+  --cloth-straw: #f3d463;
+  --cloth-leaf: #a3bf6b;
+  --cloth-forest: #4f8560;
+
+  --font-display: 'Anek Latin Variable', 'Arial Narrow', sans-serif;
+  --font-body: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+
+  --step-small: 0.9375rem;
+  --step-body: 1.0625rem;
+  --step-lead: clamp(1.1875rem, 1.05rem + 0.6vw, 1.4375rem);
+  --step-h3: clamp(1.375rem, 1.25rem + 0.5vw, 1.625rem);
+  --step-h2: clamp(2.125rem, 1.6rem + 2.2vw, 3.5rem);
+  --step-h1: clamp(2.875rem, 1.8rem + 4.4vw, 5.75rem);
+
+  --gutter: clamp(1.125rem, 4vw, 3.5rem);
+  --content: 78rem;
+  --section-space: clamp(4rem, 9vw, 8rem);
+  --radius: 0.625rem;
+  --header-height: 4.5rem;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #0c1423;
+  --surface: #152036;
+  --surface-sunken: #0f1a2d;
+  --ink: #eff1ea;
+  --ink-soft: #aab6c7;
+  --line: #283650;
+
+  --accent: #f7cf3f;
+  --accent-ink: #14233f;
+  --accent-hover: #ffde6b;
+  --accent-text: #a9d183;
+
+  --band: #132340;
+  --band-ink: #eff1ea;
+  --band-soft: #aebbcd;
+  --band-link: #b7d88a;
+  --band-line: #31456a;
+  --highlight: #f7cf3f;
+
+  --bar: #86b872;
+  --bar-track: #22314a;
+
+  --rider: #070c15;
+
+  --cloth-plain: #b4b19f;
+  --cloth-sky: #68839f;
+  --cloth-indigo: #2b4a7c;
+  --cloth-water: #4f7f84;
+  --cloth-straw: #c2a53f;
+  --cloth-leaf: #6b8646;
+  --cloth-forest: #356048;
+}

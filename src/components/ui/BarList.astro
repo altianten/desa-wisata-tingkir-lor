@@ -1,0 +1,80 @@
+---
+/** Diagram batang mendatar satu warna; angkanya tertulis di ujung tiap batang. */
+import { formatNumber, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+  items: { label: string; value: number }[];
+  /** Nama diagram untuk pembaca layar. */
+  label: string;
+  unit?: string;
+  fractionDigits?: number;
+}
+
+const { locale, items, label, unit, fractionDigits = 0 } = Astro.props;
+const total = items.reduce((sum, item) => sum + item.value, 0);
+const largest = Math.max(...items.map((item) => item.value));
+const share = (value: number) => `${formatNumber(locale, (value / total) * 100, 1)}%`;
+---
+
+<dl class="bar-list" aria-label={label}>
+  {
+    items.map((item) => (
+      <div title={`${item.label}: ${share(item.value)}`}>
+        <dt>{item.label}</dt>
+        <dd>
+          <span class="bar" style={{ '--share': item.value / largest }} />
+          <span class="value tabular">
+            {formatNumber(locale, item.value, fractionDigits)}
+            {unit && ` ${unit}`}
+          </span>
+        </dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  .bar-list {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .bar-list > div {
+    display: grid;
+    grid-template-columns: minmax(7rem, 13rem) 1fr;
+    gap: 0.125rem 1.25rem;
+    align-items: center;
+    line-height: 1.35;
+  }
+
+  dd {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+  }
+
+  .bar {
+    /* Sisakan ruang di kanan untuk angka supaya batang terpanjang tidak meluap. */
+    width: calc((100% - 6.5rem) * var(--share));
+    min-width: 2px;
+    height: 1.125rem;
+    border-radius: 0 4px 4px 0;
+    background: var(--bar);
+  }
+
+  .bar-list > div:hover .bar {
+    background: var(--accent);
+  }
+
+  .value {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 36rem) {
+    .bar-list > div {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

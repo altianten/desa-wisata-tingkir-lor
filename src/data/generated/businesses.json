@@ -1,0 +1,1523 @@
+[
+  {
+    "name": "Produksi Tempe",
+    "owner": "Roszaeni",
+    "product": "Perajin Kedelai/tempe",
+    "category": "production",
+    "hamlet": "sanggrahan",
+    "rt": 2,
+    "rw": 1
+  },
+  {
+    "name": "Laundry",
+    "owner": "Sugiyarti",
+    "product": "Laundry",
+    "category": "production",
+    "hamlet": "sanggrahan",
+    "rt": 2,
+    "rw": 1
+  },
+  {
+    "name": "Zahra Laundry",
+    "owner": "Asran Yufri I",
+    "product": "Laundry",
+    "category": "production",
+    "hamlet": "sanggrahan",
+    "rt": 2,
+    "rw": 1
+  },
+  {
+    "name": "Laundry",
+    "owner": "Fitriah",
+    "product": "Laundry",
+    "category": "production",
+    "hamlet": "dukuh",
+    "rt": 2,
+    "rw": 2
+  },
+  {
+    "name": "Baihaqi",
+    "owner": "Furqon Hakim",
+    "product": "Perajin Kedelai/tempe",
+    "category": "production",
+    "hamlet": "dukuh",
+    "rt": 1,
+    "rw": 2
+  },
+  {
+    "name": "Tempe",
+    "owner": "Slamet",
+    "product": "Perajin Kedelai/tempe",
+    "category": "production",
+    "hamlet": "ngentak",
+    "rt": 1,
+    "rw": 3
+  },
+  {
+    "name": "Mulyo",
+    "owner": "Muhtasor",
+    "product": "Keripik Tales",
+    "category": "production",
+    "hamlet": "ngentak",
+    "rt": 3,
+    "rw": 3
+  },
+  {
+    "name": "Yuli Laundry",
+    "owner": "Tri Yuli",
+    "product": "Laundry",
+    "category": "production",
+    "hamlet": "kriyan",
+    "rt": 1,
+    "rw": 4
+  },
+  {
+    "name": "Nura",
+    "owner": "Purwanto",
+    "product": "Pia & Makanan Ringan",
+    "category": "production",
+    "hamlet": "kriyan",
+    "rt": 1,
+    "rw": 4
+  },
+  {
+    "name": "Krecek",
+    "owner": "Muh Zaeni",
+    "product": "Krecek Kulit Sapi",
+    "category": "production",
+    "hamlet": "krajan",
+    "rt": 1,
+    "rw": 5
+  },
+  {
+    "name": "Krecek Barokah",
+    "owner": "Djumadi",
+    "product": "Krecek Kulit Sapi",
+    "category": "production",
+    "hamlet": "krajan",
+    "rt": 2,
+    "rw": 5
+  },
+  {
+    "name": "Kikil",
+    "owner": "Musiatun",
+    "product": "Kikil kepala sapi",
+    "category": "production",
+    "hamlet": "krajan",
+    "rt": 1,
+    "rw": 5
+  },
+  {
+    "name": "Kopi Sun",
+    "owner": "Khomisah",
+    "product": "Bubuk Kopi",
+    "category": "production",
+    "hamlet": "krajan",
+    "rt": 2,
+    "rw": 5
+  },
+  {
+    "name": "Enak",
+    "owner": "Mansyur",
+    "product": "Sambal Kacang",
+    "category": "production",
+    "hamlet": "krajan",
+    "rt": 2,
+    "rw": 5
+  },
+  {
+    "name": "Karya Binangun",
+    "owner": "Ulul Azmy A",
+    "product": "Susu Kedelai",
+    "category": "production",
+    "hamlet": "krajan",
+    "rt": 1,
+    "rw": 5
+  },
+  {
+    "name": "Tempe Rizki",
+    "owner": "Sobirin",
+    "product": "Tempe",
+    "category": "production",
+    "hamlet": "krajan",
+    "rt": 2,
+    "rw": 5
+  },
+  {
+    "name": "New Enak",
+    "owner": "Solahudin",
+    "product": "Sambal Kacang",
+    "category": "production",
+    "hamlet": "krajan",
+    "rt": 2,
+    "rw": 5
+  },
+  {
+    "name": "Sabita",
+    "owner": "Handi Laksana",
+    "product": "Perajin Kedelai/tempe",
+    "category": "production",
+    "hamlet": "kradenan",
+    "rt": 1,
+    "rw": 6
+  },
+  {
+    "name": "Tempe",
+    "owner": "Casiyan",
+    "product": "Perajin Kedelai/tempe",
+    "category": "production",
+    "hamlet": "kradenan",
+    "rt": 1,
+    "rw": 6
+  },
+  {
+    "name": "Tempe",
+    "owner": "Rochman",
+    "product": "Perajin Kedelai/tempe",
+    "category": "production",
+    "hamlet": "kradenan",
+    "rt": 1,
+    "rw": 6
+  },
+  {
+    "name": "Kikil Sapi",
+    "owner": "Sumadi",
+    "product": "Kikil, krecek Sapi",
+    "category": "production",
+    "hamlet": "kradenan",
+    "rt": 2,
+    "rw": 6
+  },
+  {
+    "name": "Tempe",
+    "owner": "Kartono",
+    "product": "Perajin Kedelai/tempe",
+    "category": "production",
+    "hamlet": "kradenan",
+    "rt": 2,
+    "rw": 6
+  },
+  {
+    "name": "Turi Merah",
+    "owner": "Hary Siswidhiyana",
+    "product": "Keripik Tempe",
+    "category": "production",
+    "hamlet": "cinderejo",
+    "rt": 4,
+    "rw": 7
+  },
+  {
+    "name": "Tempe",
+    "owner": "Karni",
+    "product": "Perajin Kedelai/tempe",
+    "category": "production",
+    "hamlet": "kradenan",
+    "rt": 1,
+    "rw": 6
+  },
+  {
+    "name": "Kerajinan Rotan",
+    "owner": "Nurcholis",
+    "product": "Jok kursi dll",
+    "category": "craft",
+    "hamlet": "sanggrahan",
+    "rt": 1,
+    "rw": 1
+  },
+  {
+    "name": "Tas Souvenir",
+    "owner": "Bina Suci W",
+    "product": "Pembuatan Souvenir, sablon",
+    "category": "craft",
+    "hamlet": "sanggrahan",
+    "rt": 2,
+    "rw": 1
+  },
+  {
+    "name": "Zoom Meubel",
+    "owner": "Zumroni",
+    "product": "Kusen, Pintu, Jendela dll",
+    "category": "craft",
+    "hamlet": "krajan",
+    "rt": 1,
+    "rw": 5
+  },
+  {
+    "name": "Mebel Jati Lawas",
+    "owner": "M Dhawin Ni'am",
+    "product": "Kusen, Pintu, Jendela dll",
+    "category": "craft",
+    "hamlet": "krajan",
+    "rt": 1,
+    "rw": 5
+  },
+  {
+    "name": "Haryono Mebel",
+    "owner": "Haryono",
+    "product": "Kusen, Pintu, Jendela dll",
+    "category": "craft",
+    "hamlet": "krajan",
+    "rt": 1,
+    "rw": 5
+  },
+  {
+    "name": "Mebel Kayu jati Lawas",
+    "owner": "M.Khoiruddin",
+    "product": "Kusen, Pintu, Jendela dll",
+    "category": "craft",
+    "hamlet": "krajan",
+    "rt": 1,
+    "rw": 5
+  },
+  {
+    "name": "Meubel Kayu Jati",
+    "owner": "M.Alwi Rizal",
+    "product": "Kusen, Pintu, Jendela dll",
+    "category": "craft",
+    "hamlet": "krajan",
+    "rt": 1,
+    "rw": 5
+  },
+  {
+    "name": "Nabiel’s Art and Panting",
+    "owner": "Makruf",
+    "product": "Kaligrafi, Mural, ornamen GRC",
+    "category": "craft",
+    "hamlet": "kradenan",
+    "rt": 2,
+    "rw": 6
+  },
+  {
+    "name": "Mebel Kayu Jati",
+    "owner": "Tri Astanto",
+    "product": "Kusen, Pintu, Jendela dll",
+    "category": "craft",
+    "hamlet": "kradenan",
+    "rt": 2,
+    "rw": 6
+  },
+  {
+    "name": "Toko Bangunan",
+    "owner": "Atik Aulia",
+    "product": "Bahan Bangunan",
+    "category": "other",
+    "hamlet": "sanggrahan",
+    "rt": 1,
+    "rw": 1
+  },
+  {
+    "name": "Anifan Snack",
+    "owner": "Anifan",
+    "product": "Makanan Ringan/snack",
+    "category": "snack",
+    "hamlet": "sanggrahan",
+    "rt": 1,
+    "rw": 1
+  },
+  {
+    "name": "Makanan",
+    "owner": "Is Hariyanto",
+    "product": "Jualan jajanan sepeda",
+    "category": "snack",
+    "hamlet": "sanggrahan",
+    "rt": 2,
+    "rw": 1
+  },
+  {
+    "name": "Makanan",
+    "owner": "Nur Sodiq",
+    "product": "Cilot",
+    "category": "snack",
+    "hamlet": "sanggrahan",
+    "rt": 2,
+    "rw": 1
+  },
+  {
+    "name": "Makanan",
+    "owner": "Fatkhul Hidayah",
+    "product": "Pembuatan Tahu Bakso",
+    "category": "snack",
+    "hamlet": "sanggrahan",
+    "rt": 2,
+    "rw": 1
+  },
+  {
+    "name": "Makanan",
+    "owner": "Ngatikah Widodo",
+    "product": "Pembuatan makanan",
+    "category": "snack",
+    "hamlet": "sanggrahan",
+    "rt": 3,
+    "rw": 1
+  },
+  {
+    "name": "Makanan",
+    "owner": "Sugito",
+    "product": "Cilot",
+    "category": "snack",
+    "hamlet": "dukuh",
+    "rt": 2,
+    "rw": 2
+  },
+  {
+    "name": "Makanan",
+    "owner": "Farida Ariyani",
+    "product": "Kue Basah & Kue Kering",
+    "category": "snack",
+    "hamlet": "kriyan",
+    "rt": 2,
+    "rw": 4
+  },
+  {
+    "name": "Warungan",
+    "owner": "M.Komari",
+    "product": "Jajanan anak",
+    "category": "snack",
+    "hamlet": "kriyan",
+    "rt": 2,
+    "rw": 4
+  },
+  {
+    "name": "Snack",
+    "owner": "Mustofa",
+    "product": "Krupuk, marning, atos-atos",
+    "category": "snack",
+    "hamlet": "krajan",
+    "rt": 2,
+    "rw": 5
+  },
+  {
+    "name": "Makanan",
+    "owner": "Much Ridlon",
+    "product": "Cilot",
+    "category": "snack",
+    "hamlet": "kradenan",
+    "rt": 2,
+    "rw": 6
+  },
+  {
+    "name": "Cireng",
+    "owner": "Ismail",
+    "product": "Cilog, gorengan",
+    "category": "snack",
+    "hamlet": "kradenan",
+    "rt": 2,
+    "rw": 6
+  },
+  {
+    "name": "Menul-menul Cake",
+    "owner": "Andina R",
+    "product": "Makanan Ringan/snack",
+    "category": "snack",
+    "hamlet": "cinderejo",
+    "rt": 4,
+    "rw": 7
+  },
+  {
+    "name": "Wahyu Snack",
+    "owner": "Wahyu Apriyani",
+    "product": "Makanan Ringan/snack",
+    "category": "snack",
+    "hamlet": "cinderejo",
+    "rt": 4,
+    "rw": 7
+  },
+  {
+    "name": "Tulip",
+    "owner": "Hariyanti",
+    "product": "Makanan Ringan/snack",
+    "category": "snack",
+    "hamlet": "cinderejo",
+    "rt": 4,
+    "rw": 7
+  },
+  {
+    "name": "Citra Selera",
+    "owner": "Reno Puji Rahayu",
+    "product": "Makanan",
+    "category": "snack",
+    "hamlet": "tingkir-indah",
+    "rt": 3,
+    "rw": 8
+  },
+  {
+    "name": "Warung",
+    "owner": "Naskur",
+    "product": "Bensin, makanan kecil",
+    "category": "snack",
+    "hamlet": "tingkir-indah",
+    "rt": 2,
+    "rw": 8
+  },
+  {
+    "name": "Warung Kelontong",
+    "owner": "Ida Karmila",
+    "product": "Sembako",
+    "category": "grocery",
+    "hamlet": "sanggrahan",
+    "rt": 1,
+    "rw": 1
+  },
+  {
+    "name": "Toko Maju",
+    "owner": "Jauhari",
+    "product": "Sembako",
+    "category": "grocery",
+    "hamlet": "sanggrahan",
+    "rt": 1,
+    "rw": 1
+  },
+  {
+    "name": "Warung Kelontong",
+    "owner": "Siti Zaenab",
+    "product": "Sembako, jual nasi garing",
+    "category": "grocery",
+    "hamlet": "sanggrahan",
+    "rt": 2,
+    "rw": 1
+  },
+  {
+    "name": "Warung Kelontong",
+    "owner": "Hisna M Sobir",
+    "product": "Sembako",
+    "category": "grocery",
+    "hamlet": "sanggrahan",
+    "rt": 2,
+    "rw": 1
+  },
+  {
+    "name": "Warung Kelontong",
+    "owner": "Saiful Yusuf",
+    "product": "Sembako",
+    "category": "grocery",
+    "hamlet": "dukuh",
+    "rt": 2,
+    "rw": 2
+  },
+  {
+    "name": "Warung Kelontong",
+    "owner": "Assa Sulistiana",
+    "product": "Sembako",
+    "category": "grocery",
+    "hamlet": "dukuh",
+    "rt": 1,
+    "rw": 2
+  },
+  {
+    "name": "Warung Kelontong",
+    "owner": "Siti Muarfiah",
+    "product": "Sembako",
+    "category": "grocery",
+    "hamlet": "kriyan",
+    "rt": 1,
+    "rw": 4
+  },
+  {
+    "name": "Warung Kelontong",
+    "owner": "Robiah",
+    "product": "Sembako",
+    "category": "grocery",
+    "hamlet": "krajan",
+    "rt": 1,
+    "rw": 5
+  },
+  {
+    "name": "Warung Kelontong",
+    "owner": "Jumiyati",
+    "product": "Sembako",
+    "category": "grocery",
+    "hamlet": "krajan",
+    "rt": 1,
+    "rw": 5
+  },
+  {
+    "name": "Warung Kelontong",
+    "owner": "Mubasiroh",
+    "product": "Sembako",
+    "category": "grocery",
+    "hamlet": "krajan",
+    "rt": 1,
+    "rw": 5
+  },
+  {
+    "name": "Warung Kelontong",
+    "owner": "Tri Hartini",
+    "product": "Sembako",
+    "category": "grocery",
+    "hamlet": "krajan",
+    "rt": 2,
+    "rw": 5
+  },
+  {
+    "name": "Warung Kelontong",
+    "owner": "Muhammad D Ulum",
+    "product": "Sembako",
+    "category": "grocery",
+    "hamlet": "krajan",
+    "rt": 2,
+    "rw": 5
+  },
+  {
+    "name": "Warung Kelontong",
+    "owner": "Muh Bakir",
+    "product": "Sembako",
+    "category": "grocery",
+    "hamlet": "krajan",
+    "rt": 2,
+    "rw": 5
+  },
+  {
+    "name": "Warung Kelontong",
+    "owner": "Siti Syaroh",
+    "product": "Sembako",
+    "category": "grocery",
+    "hamlet": "krajan",
+    "rt": 1,
+    "rw": 5
+  },
+  {
+    "name": "Warung Kelontong",
+    "owner": "Sulisytanti",
+    "product": "Sembako",
+    "category": "grocery",
+    "hamlet": "kradenan",
+    "rt": 1,
+    "rw": 6
+  },
+  {
+    "name": "Warung Kelontong",
+    "owner": "Sri Rahayu",
+    "product": "Sembako",
+    "category": "grocery",
+    "hamlet": "kradenan",
+    "rt": 2,
+    "rw": 6
+  },
+  {
+    "name": "Warung Kelontong",
+    "owner": "Surti",
+    "product": "Sembako",
+    "category": "grocery",
+    "hamlet": "kradenan",
+    "rt": 2,
+    "rw": 6
+  },
+  {
+    "name": "Warung Kelontong",
+    "owner": "Sulhan Muhammad",
+    "product": "Sembako",
+    "category": "grocery",
+    "hamlet": "kradenan",
+    "rt": 1,
+    "rw": 6
+  },
+  {
+    "name": "Warung Kelontong",
+    "owner": "Sidiq",
+    "product": "Sembako",
+    "category": "grocery",
+    "hamlet": "kradenan",
+    "rt": 1,
+    "rw": 6
+  },
+  {
+    "name": "Warung Kelontong",
+    "owner": "Siti Fitriyah",
+    "product": "Sembako",
+    "category": "grocery",
+    "hamlet": "kradenan",
+    "rt": 2,
+    "rw": 6
+  },
+  {
+    "name": "Warung Kelontong",
+    "owner": "Tri Yamti",
+    "product": "Sembako",
+    "category": "grocery",
+    "hamlet": "kradenan",
+    "rt": 2,
+    "rw": 6
+  },
+  {
+    "name": "Warung Kelontong",
+    "owner": "Romlah",
+    "product": "Sembako",
+    "category": "grocery",
+    "hamlet": "kradenan",
+    "rt": 2,
+    "rw": 6
+  },
+  {
+    "name": "Warung Kelontong",
+    "owner": "Sriyati",
+    "product": "Sembako",
+    "category": "grocery",
+    "hamlet": "cinderejo",
+    "rt": 1,
+    "rw": 7
+  },
+  {
+    "name": "Warung Kelontong",
+    "owner": "Surtiyasih",
+    "product": "Sembako",
+    "category": "grocery",
+    "hamlet": "cinderejo",
+    "rt": 1,
+    "rw": 7
+  },
+  {
+    "name": "Warung Kelontong",
+    "owner": "Aminah",
+    "product": "Sembako",
+    "category": "grocery",
+    "hamlet": "cinderejo",
+    "rt": 2,
+    "rw": 7
+  },
+  {
+    "name": "Warung Kelontong",
+    "owner": "Sukses Pertiningsih",
+    "product": "Sembako",
+    "category": "grocery",
+    "hamlet": "cinderejo",
+    "rt": 4,
+    "rw": 7
+  },
+  {
+    "name": "Nabil",
+    "owner": "Rubania",
+    "product": "Sembako",
+    "category": "grocery",
+    "hamlet": "cinderejo",
+    "rt": 4,
+    "rw": 7
+  },
+  {
+    "name": "Warung Kelontong",
+    "owner": "Siti Mulyani",
+    "product": "Sembako",
+    "category": "grocery",
+    "hamlet": "cinderejo",
+    "rt": 5,
+    "rw": 7
+  },
+  {
+    "name": "Warung Kelontong",
+    "owner": "Tri Rahayu W",
+    "product": "Sembako",
+    "category": "grocery",
+    "hamlet": "cinderejo",
+    "rt": 4,
+    "rw": 7
+  },
+  {
+    "name": "Warung Kelontong",
+    "owner": "Novita",
+    "product": "Sembako",
+    "category": "grocery",
+    "hamlet": "cinderejo",
+    "rt": 4,
+    "rw": 7
+  },
+  {
+    "name": "Warung Kelontong",
+    "owner": "Salami",
+    "product": "Sembako",
+    "category": "grocery",
+    "hamlet": "cinderejo",
+    "rt": 1,
+    "rw": 7
+  },
+  {
+    "name": "Warung Kelontong",
+    "owner": "Nurtikah",
+    "product": "Sembako",
+    "category": "grocery",
+    "hamlet": "cinderejo",
+    "rt": 2,
+    "rw": 7
+  },
+  {
+    "name": "Warung Kelontong",
+    "owner": "Jumiatun",
+    "product": "Sembako",
+    "category": "grocery",
+    "hamlet": "cinderejo",
+    "rt": 2,
+    "rw": 7
+  },
+  {
+    "name": "Warung",
+    "owner": "Hariyanto",
+    "product": "Jualan Beras",
+    "category": "grocery",
+    "hamlet": "cinderejo",
+    "rt": 3,
+    "rw": 7
+  },
+  {
+    "name": "Warung Kelontong",
+    "owner": "Siti Indri Hastuti",
+    "product": "Sembako",
+    "category": "grocery",
+    "hamlet": "tingkir-indah",
+    "rt": 2,
+    "rw": 8
+  },
+  {
+    "name": "Warung Kelontong",
+    "owner": "Vajratul Isma",
+    "product": "Sembako",
+    "category": "grocery",
+    "hamlet": "tingkir-indah",
+    "rt": 4,
+    "rw": 8
+  },
+  {
+    "name": "Warung Kelontong",
+    "owner": "Yuliani",
+    "product": "Sembako",
+    "category": "grocery",
+    "hamlet": "tingkir-indah",
+    "rt": 1,
+    "rw": 8
+  },
+  {
+    "name": "Bubur",
+    "owner": "Zakiyah",
+    "product": "Bubur & gorengan",
+    "category": "eatery",
+    "hamlet": "sanggrahan",
+    "rt": 1,
+    "rw": 1
+  },
+  {
+    "name": "Warung Makan",
+    "owner": "Cipto",
+    "product": "Makanan, sayur",
+    "category": "eatery",
+    "hamlet": "sanggrahan",
+    "rt": 1,
+    "rw": 1
+  },
+  {
+    "name": "Warung Kucingan",
+    "owner": "Aris Jazuli",
+    "product": "Makanan/masakan",
+    "category": "eatery",
+    "hamlet": "kriyan",
+    "rt": 1,
+    "rw": 4
+  },
+  {
+    "name": "Bubur",
+    "owner": "Endang Nurjanah",
+    "product": "Bubur tumpang, gorengan",
+    "category": "eatery",
+    "hamlet": "kriyan",
+    "rt": 2,
+    "rw": 4
+  },
+  {
+    "name": "Makanan Ibu Shinta",
+    "owner": "Shinta Wahyuningtyas",
+    "product": "Makanan/masakan",
+    "category": "eatery",
+    "hamlet": "kriyan",
+    "rt": 1,
+    "rw": 4
+  },
+  {
+    "name": "Warung Makan",
+    "owner": "Nur Kholis",
+    "product": "Sayur dll",
+    "category": "eatery",
+    "hamlet": "krajan",
+    "rt": 1,
+    "rw": 5
+  },
+  {
+    "name": "Warung Makan",
+    "owner": "Mahir",
+    "product": "Sayur dll",
+    "category": "eatery",
+    "hamlet": "krajan",
+    "rt": 2,
+    "rw": 5
+  },
+  {
+    "name": "Mie Ayam Ramadhani",
+    "owner": "Mujiono",
+    "product": "Mie ayam, bakso,soto",
+    "category": "eatery",
+    "hamlet": "krajan",
+    "rt": 2,
+    "rw": 5
+  },
+  {
+    "name": "Bubur",
+    "owner": "Halisyati",
+    "product": "Bubur tumpang, gorengan",
+    "category": "eatery",
+    "hamlet": "krajan",
+    "rt": 2,
+    "rw": 5
+  },
+  {
+    "name": "Katering Sakinah",
+    "owner": "Munjayanah",
+    "product": "Makanan",
+    "category": "eatery",
+    "hamlet": "krajan",
+    "rt": 1,
+    "rw": 5
+  },
+  {
+    "name": "Jualan Sayuran",
+    "owner": "Sulami",
+    "product": "Sayuran",
+    "category": "eatery",
+    "hamlet": "cinderejo",
+    "rt": 2,
+    "rw": 7
+  },
+  {
+    "name": "Nasi Uduk Lani",
+    "owner": "Rohani",
+    "product": "Makanan",
+    "category": "eatery",
+    "hamlet": "cinderejo",
+    "rt": 4,
+    "rw": 7
+  },
+  {
+    "name": "Warung",
+    "owner": "Budiyani",
+    "product": "Jus Buah",
+    "category": "eatery",
+    "hamlet": "cinderejo",
+    "rt": 5,
+    "rw": 7
+  },
+  {
+    "name": "Warung Makan",
+    "owner": "Sarmadi",
+    "product": "Nasi goreng & gorengan",
+    "category": "eatery",
+    "hamlet": "cinderejo",
+    "rt": 1,
+    "rw": 7
+  },
+  {
+    "name": "Warung Sayuran",
+    "owner": "Ida Ronizah",
+    "product": "Sayuran",
+    "category": "eatery",
+    "hamlet": "cinderejo",
+    "rt": 2,
+    "rw": 7
+  },
+  {
+    "name": "Bakso Goyang Lidah",
+    "owner": "Hariyanto",
+    "product": "Bakso",
+    "category": "eatery",
+    "hamlet": "cinderejo",
+    "rt": 2,
+    "rw": 7
+  },
+  {
+    "name": "Toko Pakaian",
+    "owner": "Musty Arofah",
+    "product": "Konveksi",
+    "category": "garment",
+    "hamlet": "sanggrahan",
+    "rt": 1,
+    "rw": 1
+  },
+  {
+    "name": "Toko Pakaian",
+    "owner": "Niswatul Halimah",
+    "product": "Konveksi",
+    "category": "garment",
+    "hamlet": "sanggrahan",
+    "rt": 1,
+    "rw": 1
+  },
+  {
+    "name": "Linda Konveksi",
+    "owner": "Armedi Suryanto",
+    "product": "Konveksi,sepatu,sandal dll",
+    "category": "garment",
+    "hamlet": "sanggrahan",
+    "rt": 1,
+    "rw": 1
+  },
+  {
+    "name": "Toko Peralatan Menjahit",
+    "owner": "Eni Fajriyah",
+    "product": "Alat-alat jahit & menjahit",
+    "category": "garment",
+    "hamlet": "sanggrahan",
+    "rt": 1,
+    "rw": 1
+  },
+  {
+    "name": "Penjahit",
+    "owner": "Taslimah",
+    "product": "Menjahit Pakaian",
+    "category": "garment",
+    "hamlet": "sanggrahan",
+    "rt": 2,
+    "rw": 1
+  },
+  {
+    "name": "Isti Modeste",
+    "owner": "Istiqomah",
+    "product": "Modiste & Jual Buku",
+    "category": "garment",
+    "hamlet": "sanggrahan",
+    "rt": 2,
+    "rw": 1
+  },
+  {
+    "name": "Toko Pakaian",
+    "owner": "Sriyanah",
+    "product": "Konveksi & Kelontong",
+    "category": "garment",
+    "hamlet": "sanggrahan",
+    "rt": 2,
+    "rw": 1
+  },
+  {
+    "name": "Sablon",
+    "owner": "Anas Habibi",
+    "product": "Sablon & Konveksi",
+    "category": "garment",
+    "hamlet": "sanggrahan",
+    "rt": 2,
+    "rw": 1
+  },
+  {
+    "name": "Penjahit",
+    "owner": "Mustafidah",
+    "product": "Menjahit Pakaian",
+    "category": "garment",
+    "hamlet": "sanggrahan",
+    "rt": 2,
+    "rw": 1
+  },
+  {
+    "name": "Penjahit",
+    "owner": "Nur Anifah",
+    "product": "Menjahit Pakaian",
+    "category": "garment",
+    "hamlet": "sanggrahan",
+    "rt": 2,
+    "rw": 1
+  },
+  {
+    "name": "Konveksi",
+    "owner": "Komsonah",
+    "product": "Celana Kolor, seragam dll",
+    "category": "garment",
+    "hamlet": "sanggrahan",
+    "rt": 2,
+    "rw": 1
+  },
+  {
+    "name": "Penjahit",
+    "owner": "Khoirul Maunah",
+    "product": "Menjahit Pakaian",
+    "category": "garment",
+    "hamlet": "sanggrahan",
+    "rt": 2,
+    "rw": 1
+  },
+  {
+    "name": "Konveksi",
+    "owner": "Jarmanto",
+    "product": "Celana Kolor, seragam dll",
+    "category": "garment",
+    "hamlet": "sanggrahan",
+    "rt": 3,
+    "rw": 1
+  },
+  {
+    "name": "Konveksi",
+    "owner": "Mohtar",
+    "product": "Celana Kolor, seragam dll",
+    "category": "garment",
+    "hamlet": "sanggrahan",
+    "rt": 3,
+    "rw": 1
+  },
+  {
+    "name": "BEF JOZZ",
+    "owner": "Irawati",
+    "product": "Pakaian",
+    "category": "garment",
+    "hamlet": "dukuh",
+    "rt": 2,
+    "rw": 2
+  },
+  {
+    "name": "Konveksi",
+    "owner": "Warsiti",
+    "product": "Celana Kolor, seragam dll",
+    "category": "garment",
+    "hamlet": "dukuh",
+    "rt": 2,
+    "rw": 2
+  },
+  {
+    "name": "Konveksi",
+    "owner": "Fatimah",
+    "product": "Celana Kolor, seragam dll",
+    "category": "garment",
+    "hamlet": "dukuh",
+    "rt": 2,
+    "rw": 2
+  },
+  {
+    "name": "Konveksi",
+    "owner": "Muh Sholeh",
+    "product": "Celana Kolor",
+    "category": "garment",
+    "hamlet": "dukuh",
+    "rt": 2,
+    "rw": 2
+  },
+  {
+    "name": "Konveksi",
+    "owner": "Ahid Auda",
+    "product": "Celana Kolor, seragam dll",
+    "category": "garment",
+    "hamlet": "ngentak",
+    "rt": 1,
+    "rw": 3
+  },
+  {
+    "name": "Konveksi",
+    "owner": "Prehatiningsih",
+    "product": "Sprei, celana Kolor dll",
+    "category": "garment",
+    "hamlet": "ngentak",
+    "rt": 1,
+    "rw": 3
+  },
+  {
+    "name": "Konveksi",
+    "owner": "Nasriyah",
+    "product": "Sprei, celana Kolor dll",
+    "category": "garment",
+    "hamlet": "ngentak",
+    "rt": 1,
+    "rw": 3
+  },
+  {
+    "name": "Thariq Collection",
+    "owner": "Jarkoni",
+    "product": "Sprei, celana Kolor dll",
+    "category": "garment",
+    "hamlet": "ngentak",
+    "rt": 2,
+    "rw": 3
+  },
+  {
+    "name": "U- NIQ",
+    "owner": "Susilo",
+    "product": "Sprei, celana Kolor dll",
+    "category": "garment",
+    "hamlet": "ngentak",
+    "rt": 2,
+    "rw": 3
+  },
+  {
+    "name": "Konveksi",
+    "owner": "Imrori",
+    "product": "Sprei, celana Kolor dll",
+    "category": "garment",
+    "hamlet": "ngentak",
+    "rt": 3,
+    "rw": 3
+  },
+  {
+    "name": "Konveksi",
+    "owner": "Siti Aliyah",
+    "product": "Sprei, celana Kolor dll",
+    "category": "garment",
+    "hamlet": "ngentak",
+    "rt": 3,
+    "rw": 3
+  },
+  {
+    "name": "Konveksi",
+    "owner": "Barokah",
+    "product": "Celana Kolor, seragam dll",
+    "category": "garment",
+    "hamlet": "kriyan",
+    "rt": 2,
+    "rw": 4
+  },
+  {
+    "name": "Ribel Konveksi",
+    "owner": "Ainaul Mardliyah",
+    "product": "Sprei,pakaian dll",
+    "category": "garment",
+    "hamlet": "kriyan",
+    "rt": 1,
+    "rw": 4
+  },
+  {
+    "name": "Konveksi",
+    "owner": "Kholis",
+    "product": "Celana Kolor, seragam dll",
+    "category": "garment",
+    "hamlet": "kriyan",
+    "rt": 2,
+    "rw": 4
+  },
+  {
+    "name": "YNR",
+    "owner": "Siti Jalinar",
+    "product": "Bed Cover",
+    "category": "garment",
+    "hamlet": "kriyan",
+    "rt": 2,
+    "rw": 4
+  },
+  {
+    "name": "Konveksi Fitria",
+    "owner": "Istiyah",
+    "product": "Celana kolor,bed cover dll",
+    "category": "garment",
+    "hamlet": "kriyan",
+    "rt": 3,
+    "rw": 4
+  },
+  {
+    "name": "Konveksi",
+    "owner": "Bisri Mustofa",
+    "product": "Celana kolor, bed cover dll",
+    "category": "garment",
+    "hamlet": "kriyan",
+    "rt": 3,
+    "rw": 4
+  },
+  {
+    "name": "Konveksi",
+    "owner": "Maunah",
+    "product": "Celana Kolor",
+    "category": "garment",
+    "hamlet": "kriyan",
+    "rt": 3,
+    "rw": 4
+  },
+  {
+    "name": "Penjahit",
+    "owner": "Nur Aeni",
+    "product": "Menjahit Pakaian",
+    "category": "garment",
+    "hamlet": "kriyan",
+    "rt": 3,
+    "rw": 4
+  },
+  {
+    "name": "Konveksi",
+    "owner": "Siti Nafiah",
+    "product": "Celana Kolor & celemek",
+    "category": "garment",
+    "hamlet": "kriyan",
+    "rt": 3,
+    "rw": 4
+  },
+  {
+    "name": "Konveksi",
+    "owner": "Rohmiyati",
+    "product": "Celana Kolor, Kaos dll",
+    "category": "garment",
+    "hamlet": "krajan",
+    "rt": 1,
+    "rw": 5
+  },
+  {
+    "name": "Konveksi Rizki",
+    "owner": "Muhibah",
+    "product": "Celana Kolor,sarung bantal dll",
+    "category": "garment",
+    "hamlet": "krajan",
+    "rt": 1,
+    "rw": 5
+  },
+  {
+    "name": "Bordir",
+    "owner": "Tutik Ariyanti",
+    "product": "Bordir & Jahit",
+    "category": "garment",
+    "hamlet": "krajan",
+    "rt": 2,
+    "rw": 5
+  },
+  {
+    "name": "Naila Collection",
+    "owner": "Naela Husningyah",
+    "product": "Modiste",
+    "category": "garment",
+    "hamlet": "krajan",
+    "rt": 1,
+    "rw": 5
+  },
+  {
+    "name": "Menjahit",
+    "owner": "Muh Rimil Akhlak",
+    "product": "Jahitan & Permak",
+    "category": "garment",
+    "hamlet": "krajan",
+    "rt": 2,
+    "rw": 5
+  },
+  {
+    "name": "Sablon ' Soerya '",
+    "owner": "Sunar Suryadi",
+    "product": "Sablon Kaos, Payung,kartu dll",
+    "category": "garment",
+    "hamlet": "cinderejo",
+    "rt": 4,
+    "rw": 7
+  },
+  {
+    "name": "Iin Tailor",
+    "owner": "Riani",
+    "product": "Seragam sekolah",
+    "category": "garment",
+    "hamlet": "tingkir-indah",
+    "rt": 4,
+    "rw": 8
+  },
+  {
+    "name": "G & T Collection",
+    "owner": "Gianti",
+    "product": "Pakaian",
+    "category": "garment",
+    "hamlet": "kradenan",
+    "rt": 2,
+    "rw": 6
+  },
+  {
+    "name": "ONETEKRAJAN",
+    "owner": "Tri Mardiyanto",
+    "product": "Service komputer & laptop dll",
+    "category": "repair",
+    "hamlet": "krajan",
+    "rt": 1,
+    "rw": 5
+  },
+  {
+    "name": "Bengkel",
+    "owner": "M.Guruh Sanjaya",
+    "product": "Service motor, tambal ban",
+    "category": "repair",
+    "hamlet": "krajan",
+    "rt": 1,
+    "rw": 5
+  },
+  {
+    "name": "Bengkel Mobil",
+    "owner": "Khayan Raditya P",
+    "product": "Servis Mobil",
+    "category": "repair",
+    "hamlet": "kradenan",
+    "rt": 1,
+    "rw": 6
+  },
+  {
+    "name": "Hikmah Motor",
+    "owner": "Johni Khidam",
+    "product": "Bengkel kendaraan",
+    "category": "repair",
+    "hamlet": "cinderejo",
+    "rt": 2,
+    "rw": 7
+  },
+  {
+    "name": "Service Elektronic",
+    "owner": "Sigit Pramono",
+    "product": "Service Elektronic",
+    "category": "repair",
+    "hamlet": "cinderejo",
+    "rt": 2,
+    "rw": 7
+  },
+  {
+    "name": "Las “happy'",
+    "owner": "Muh Mahfud",
+    "product": "Las",
+    "category": "repair",
+    "hamlet": "cinderejo",
+    "rt": 2,
+    "rw": 7
+  },
+  {
+    "name": "Gun Motor",
+    "owner": "Gunawan",
+    "product": "Service Motor",
+    "category": "repair",
+    "hamlet": "tingkir-indah",
+    "rt": 3,
+    "rw": 8
+  },
+  {
+    "name": "Wanda Reeas",
+    "owner": "Inda Nasikha",
+    "product": "Tata Rias Pengantin",
+    "category": "beauty",
+    "hamlet": "krajan",
+    "rt": 1,
+    "rw": 5
+  },
+  {
+    "name": "Tika Beauty Shop",
+    "owner": "Tika Agustia Pratiwi",
+    "product": "Salon",
+    "category": "beauty",
+    "hamlet": "kradenan",
+    "rt": 2,
+    "rw": 6
+  },
+  {
+    "name": "Salon",
+    "owner": "Tri Rahayu W",
+    "product": "Tata Rias",
+    "category": "beauty",
+    "hamlet": "cinderejo",
+    "rt": 4,
+    "rw": 7
+  },
+  {
+    "name": "Salon Andis",
+    "owner": "Ety Setya Rini",
+    "product": "Salon",
+    "category": "beauty",
+    "hamlet": "cinderejo",
+    "rt": 1,
+    "rw": 7
+  },
+  {
+    "name": "Sol Sepatu",
+    "owner": "Waluyo",
+    "product": "Sol sepatu, sandal",
+    "category": "other",
+    "hamlet": "sanggrahan",
+    "rt": 2,
+    "rw": 1
+  },
+  {
+    "name": "Dagang Alat Pertanian",
+    "owner": "M.Saiful Hadi",
+    "product": "Jualan cangkul, sabit dll",
+    "category": "other",
+    "hamlet": "sanggrahan",
+    "rt": 2,
+    "rw": 1
+  },
+  {
+    "name": "Jualan Mainan",
+    "owner": "Qomarudin",
+    "product": "Mainan anak-anak",
+    "category": "other",
+    "hamlet": "sanggrahan",
+    "rt": 3,
+    "rw": 1
+  },
+  {
+    "name": "Jualan Mainan",
+    "owner": "Qomarun",
+    "product": "Mainan anak-anak",
+    "category": "other",
+    "hamlet": "sanggrahan",
+    "rt": 3,
+    "rw": 1
+  },
+  {
+    "name": "Toko",
+    "owner": "Misbachul Munir",
+    "product": "Jualan Sandal dll",
+    "category": "other",
+    "hamlet": "sanggrahan",
+    "rt": 3,
+    "rw": 1
+  },
+  {
+    "name": "MM",
+    "owner": "Yudi Djatmiko",
+    "product": "Alat Tulis Kantor",
+    "category": "other",
+    "hamlet": "krajan",
+    "rt": 1,
+    "rw": 5
+  },
+  {
+    "name": "Pangkalan LPG 3 kg",
+    "owner": "Yuly Arif Andrianto",
+    "product": "Gas 3 kg",
+    "category": "other",
+    "hamlet": "krajan",
+    "rt": 1,
+    "rw": 5
+  },
+  {
+    "name": "Pangkalan LPG 3 kg",
+    "owner": "Agung Mawardi",
+    "product": "Gas 3 kg",
+    "category": "other",
+    "hamlet": "krajan",
+    "rt": 2,
+    "rw": 5
+  },
+  {
+    "name": "Jualan Mainan",
+    "owner": "Maryanto",
+    "product": "Mainan anak-anak",
+    "category": "other",
+    "hamlet": "kradenan",
+    "rt": 1,
+    "rw": 6
+  },
+  {
+    "name": "Pangkalan LPG",
+    "owner": "M.Maulan",
+    "product": "Gas 3 kg, 5,5 kg & 12 kg",
+    "category": "other",
+    "hamlet": "kradenan",
+    "rt": 1,
+    "rw": 6
+  },
+  {
+    "name": "Warungan",
+    "owner": "Tarwiyah",
+    "product": "Sayuran & Buah-buahan",
+    "category": "other",
+    "hamlet": "kradenan",
+    "rt": 1,
+    "rw": 6
+  },
+  {
+    "name": "Wijaya Kusuma Cell",
+    "owner": "Sulistyowati",
+    "product": "Pulsa",
+    "category": "other",
+    "hamlet": "cinderejo",
+    "rt": 2,
+    "rw": 7
+  },
+  {
+    "name": "Warung",
+    "owner": "Sriyatun",
+    "product": "Makanan Burung",
+    "category": "other",
+    "hamlet": "tingkir-indah",
+    "rt": 2,
+    "rw": 8
+  }
+]

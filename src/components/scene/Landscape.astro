@@ -1,0 +1,514 @@
+---
+/**
+ * Pemandangan beranda, dari belakang ke depan: langit, Merapi, Merbabu,
+ * pepohonan dan rumah desa, cuaca, lalu sawah perca dan pesepeda.
+ */
+import { createFieldPatches, createStars, ROAD, SCENE_HEIGHT, SCENE_WIDTH } from '@/lib/landscape';
+import { CRESCENT_ANGLE, getMoonPath } from '@/lib/moon';
+import Cyclist from './Cyclist.astro';
+import './palette.css';
+
+const patches = createFieldPatches();
+const stars = createStars(110);
+const viewBox = `0 0 ${SCENE_WIDTH} ${SCENE_HEIGHT}`;
+const palms = [
+  { x: 700, y: 566, scale: 0.8 },
+  { x: 742, y: 568, scale: 1 },
+  { x: 1290, y: 568, scale: 1.05 },
+  { x: 1335, y: 566, scale: 0.8 },
+  { x: 1392, y: 568, scale: 0.95 },
+];
+const houses = [
+  { x: 846, y: 572, scale: 0.72 },
+  { x: 1180, y: 574, scale: 1 },
+  { x: 1452, y: 572, scale: 0.8 },
+];
+---
+
+<div class="landscape" aria-hidden="true">
+  <svg class="stars" viewBox={viewBox} preserveAspectRatio="xMidYMax slice">
+    {stars.map(({ x, y, radius }) => <circle cx={x} cy={y} r={radius} />)}
+  </svg>
+  <div class="orb sun"></div>
+  <svg class="orb moon" viewBox="-50 -50 100 100">
+    <circle class="moon-shadow" r="49.5"></circle>
+    <path class="moon-light" d={getMoonPath(CRESCENT_ANGLE)} data-moon></path>
+    <path
+      class="moon-spots"
+      d="M-22-28a12 10 0 1 0 1 0zM8-14a9 8 0 1 0 1 0zM-14 10a14 9 0 1 0 1 0zM20 14a7 7 0 1 0 1 0zM6-36a5 4 0 1 0 1 0z"
+    ></path>
+  </svg>
+  <div class="overcast"></div>
+
+  <svg class="cloud cloud--high" viewBox="0 0 240 60">
+    <path d="M8 52c-10-14 12-26 28-19 6-20 42-26 56-7 18-14 46-6 50 10 20-9 48-2 50 16z"></path>
+  </svg>
+  <svg class="cloud cloud--low" viewBox="0 0 240 60">
+    <path d="M4 50c4-14 26-15 36-8 12-22 50-20 58-1 14-10 34-6 38 5 16-7 40-4 46 4z"></path>
+  </svg>
+
+  <svg class="layer" viewBox={viewBox} preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0.25" stop-color="var(--haze)" stop-opacity="0"></stop>
+        <stop offset="1" stop-color="var(--haze)" stop-opacity="0.75"></stop>
+      </linearGradient>
+    </defs>
+    <path
+      class="smoke"
+      d="M716 372c-8-14 6-20 2-32-4-14 12-18 14-30 2-14 22-20 40-20-12 8-18 16-18 26 0 14-14 18-14 30 0 12-10 16-14 26z"
+    ></path>
+    {/* Merapi: kerucut curam, lebih jauh dan sedikit di kiri Merbabu. */}
+    <path
+      class="merapi"
+      d="M300 590c130-24 226-62 296-112 48-34 82-70 106-102 4-6 8-6 12-3l8 5 8-7c5-3 9-1 13 5 24 36 58 74 106 108 70 48 150 82 250 106z"
+    ></path>
+    <path
+      class="merapi-shade"
+      d="M722 378l8-7c5-3 9-1 13 5 24 36 58 74 106 108 70 48 150 82 250 106H748c14-40-10-66 0-104 6-30-22-54-26-108z"
+    ></path>
+    {/* Merbabu dengan dua puncaknya. */}
+    <path
+      class="merbabu"
+      d="M430 590c170-34 310-90 420-166 70-50 125-106 168-134 10-6 18-6 28 2 30 22 50 48 72 52 22-2 42-26 68-44 10-7 20-6 30 2 46 38 104 102 184 154 80 50 160 92 260 116v18z"
+    ></path>
+    <path
+      class="merbabu-shade"
+      d="M1030 286c6 0 10 2 16 6 30 22 50 48 72 52-6 36-28 64-34 106-24-40-16-78-34-110-14-22-14-38-20-54zM1200 296c6 0 10 2 16 6 46 38 104 102 184 154 80 50 160 92 260 116v18h-500c30-50 14-90 36-130 16-40-16-70-6-110 6-20 0-38 10-54z"
+    ></path>
+    <path
+      class="merbabu-ridge"
+      d="M1004 306c-36 56-90 100-152 152 68-38 126-86 152-152zM1020 308c-4 62-44 110-80 174 54-52 88-106 80-174zM1178 314c-14 50-22 90-64 142 46-34 74-86 64-142z"
+    ></path>
+    <rect fill="url(#haze)" x="-20" y="290" width={SCENE_WIDTH + 40} height="300"></rect>
+    <path
+      class="trees-far"
+      d="M-20 584v-34c30-14 52-4 70-12 24-12 46 6 72-2 30-10 50 8 84 2 26-6 44-14 74-2 34 10 62-8 96 0 30 8 54-10 88-2 34 10 66-6 98 2 26 6 50-8 82 0 36 8 60-8 98-2 34 6 58-8 92 0 32 8 62-6 94 0 36 8 62-8 98 0 30 8 66-8 98 0 34 8 62-8 98 0 34 8 60-8 94 2 30 8 58-6 104 4v44z"
+    ></path>
+    <g class="trees">
+      <path
+        d="M-20 590v-60c18-22 52-22 66-4 20-20 54-14 64 6 22-10 44 0 50 14 24-12 58-8 70 8 30-12 62-4 74 12 40-8 80 0 110 24zM1410 590c10-24 40-32 58-22 10-24 48-30 66-10 20-20 58-16 86 8v24z"
+      ></path>
+      {
+        palms.map(({ x, y, scale }) => (
+          <g transform={`translate(${x} ${y}) scale(${scale})`}>
+            <path d="M-2 6C0-14-1-34 3-54l3 1C3-34 4-14 4 6z" />
+            <path d="M4-54c-10-12-26-10-32 2 10-6 20-6 32-2zM4-54c8-14 24-14 32-4-12-2-20 0-32 4zM4-54c-8-6-22 2-26 16 8-8 16-12 26-16zM4-54c12-4 24 4 26 16-8-8-14-12-26-16zM4-54c-6-12 0-20 8-24 0 10-2 16-8 24z" />
+          </g>
+        ))
+      }
+    </g>
+    {
+      houses.map(({ x, y, scale }) => (
+        <g transform={`translate(${x} ${y}) scale(${scale})`}>
+          <path class="house-wall" d="M-42-26h84V4h-84z" />
+          <path class="house-roof" d="M-56-24-26-36l10-20h32l10 20 30 12z" />
+          <path class="house-window" d="M-31-19h14v12h-14zM17-19h14v12H17z" />
+          <path class="house-door" d="M-8-20H8V4H-8z" />
+        </g>
+      ))
+    }
+  </svg>
+
+  <div class="mist"></div>
+  <div class="rain rain--far"></div>
+
+  <svg class="layer" viewBox={viewBox} preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <pattern id="seedlings" width="26" height="18" patternUnits="userSpaceOnUse">
+        <path d="M6 9 4 2M6 9V1M6 9l3-6M19 18l-2-7M19 18v-8M19 18l3-6"></path>
+      </pattern>
+      <pattern id="lurik" width="14" height="14" patternUnits="userSpaceOnUse">
+        <path d="M3 0v14M6 0v14M11 0v14"></path>
+      </pattern>
+    </defs>
+
+    {
+      patches.map(({ kind, outline, stitch, hasSeedlings }) => (
+        <>
+          <path class={`field field--${kind}`} d={outline} />
+          {hasSeedlings && <path fill="url(#seedlings)" d={outline} />}
+          {kind.startsWith('cloth') && stitch && <path fill="url(#lurik)" d={outline} />}
+          {stitch && <path class="field-stitch" d={stitch} />}
+        </>
+      ))
+    }
+
+    <rect class="road" x="-10" y={ROAD.top} width={SCENE_WIDTH + 20} height={ROAD.height}></rect>
+    <path class="road-edge" d={`M-10 ${ROAD.top + ROAD.height}H${SCENE_WIDTH + 10}`}></path>
+  </svg>
+
+  <div class="cyclist"><Cyclist /></div>
+  <div class="rain rain--near"></div>
+  <div class="lightning"></div>
+</div>
+
+<style>
+  /*
+   * --unit: panjang satu satuan viewBox di layar, supaya elemen HTML sejajar dengan SVG.
+   * --shift: geseran gambar ke kiri, dalam satuan viewBox.
+   */
+  .landscape {
+    --shift: 0;
+
+    position: absolute;
+    inset: 0;
+    container-type: size;
+    overflow: hidden;
+    background: linear-gradient(var(--sky-top), var(--sky-mid) var(--sky-mid-stop), var(--sky-low) 66%);
+  }
+
+  .landscape > * {
+    --unit: max(100cqw / 1600, 100cqh / 900);
+    position: absolute;
+  }
+
+  .stars,
+  .layer,
+  .overcast,
+  .mist,
+  .lightning {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+  }
+
+  /* Matahari bergerak dari kiri ke kanan, paling tinggi di tengah lintasan. */
+  .orb {
+    left: calc(54% + 34% * var(--orb-progress, 0.6));
+    bottom: calc((400 + 300 * sin(var(--orb-progress, 0.6) * 180deg)) * var(--unit));
+    width: calc(100 * var(--unit));
+    aspect-ratio: 1;
+    border-radius: 50%;
+  }
+
+  .sun {
+    background: var(--sun);
+    box-shadow: 0 0 calc(80 * var(--unit)) calc(20 * var(--unit))
+      color-mix(in srgb, var(--sun) 55%, transparent);
+  }
+
+  /* Bulan diam di pinggir kanan, jauh dari judul dan puncak gunung. */
+  .moon {
+    right: 7%;
+    /* Di layar yang lebar dan pendek, tetap ada jarak dari menu atas. */
+    bottom: min(690 * var(--unit), 100% - 100 * var(--unit) - 3rem);
+    left: auto;
+    rotate: 25deg;
+  }
+
+  .moon-shadow {
+    fill: #14213f;
+  }
+
+  .moon-light {
+    fill: #f3ecd2;
+  }
+
+  .moon-spots {
+    fill: #14233f;
+    opacity: 0.09;
+  }
+
+  .stars {
+    fill: #f3ecd2;
+    opacity: 0.8;
+  }
+
+  /* Di layar lebar, bintang tidak muncul di belakang judul. */
+  @media (min-width: 60rem) {
+    .stars {
+      mask-image: linear-gradient(to right, transparent 38%, #000 52%);
+    }
+  }
+
+  .moon,
+  .stars,
+  :global([data-period='night']) .sun {
+    display: none;
+  }
+
+  :global([data-period='night']) :is(.moon, .stars) {
+    display: block;
+  }
+
+  .overcast {
+    background: linear-gradient(var(--overcast-top), var(--overcast-low) 66%);
+    opacity: var(--overcast);
+    transition: opacity 900ms ease;
+  }
+
+  .cloud {
+    width: calc(260 * var(--unit));
+    max-width: none;
+    fill: var(--cloud);
+    opacity: 0.85;
+    animation: drift 90s linear infinite;
+    will-change: transform;
+  }
+
+  .cloud--high {
+    bottom: calc(700 * var(--unit));
+    left: 44%;
+  }
+
+  .cloud--low {
+    bottom: calc(560 * var(--unit));
+    left: 84%;
+    width: calc(200 * var(--unit));
+    animation-duration: 130s;
+  }
+
+  :global([data-weather='clear']) .cloud--high,
+  :global([data-weather='fog']) .cloud {
+    display: none;
+  }
+
+  .layer {
+    overflow: visible;
+    translate: calc(-1 * var(--shift) * var(--unit));
+    filter: brightness(var(--weather-light)) saturate(var(--weather-color));
+  }
+
+  .smoke {
+    fill: var(--cloud);
+    opacity: 0.55;
+  }
+
+  .merapi {
+    fill: var(--merapi);
+  }
+
+  .merapi-shade {
+    fill: var(--merapi-shade);
+  }
+
+  .merbabu {
+    fill: var(--merbabu);
+  }
+
+  .merbabu-shade {
+    fill: var(--merbabu-shade);
+  }
+
+  .merbabu-ridge {
+    fill: var(--merbabu-ridge);
+    opacity: 0.55;
+  }
+
+  .trees-far {
+    fill: var(--trees-far);
+  }
+
+  .trees {
+    fill: var(--trees);
+  }
+
+  .house-wall {
+    fill: var(--house-wall);
+  }
+
+  .house-roof,
+  .house-door {
+    fill: var(--house-roof);
+  }
+
+  .house-window {
+    fill: var(--house-window);
+  }
+
+  .mist {
+    background: linear-gradient(
+      transparent 34%,
+      color-mix(in srgb, var(--overcast-low) 88%, transparent) 60%,
+      color-mix(in srgb, var(--overcast-low) 55%, transparent) 74%,
+      transparent 90%
+    );
+    opacity: 0;
+    transition: opacity 900ms ease;
+  }
+
+  :global([data-weather='fog']) .mist {
+    opacity: 1;
+  }
+
+  :global([data-weather='rain']) .mist,
+  :global([data-weather='storm']) .mist {
+    opacity: 0.45;
+  }
+
+  /* Ubin hujan bergeser tepat satu tinggi ubin, jadi ulangannya tidak terlihat. */
+  .rain {
+    --tile: 480px;
+
+    display: none;
+    inset: calc(-1 * var(--tile)) -20%;
+    rotate: 9deg;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='480' stroke='white' stroke-linecap='round' stroke-width='1'%3E%3Cpath d='M22 30v34M71 210v28M118 96v38M164 330v30M205 20v26M248 180v36M296 270v30M48 400v34M140 440v26M228 402v34M280 86v28M92 306v30M186 150v24M310 420v30M10 170v26'/%3E%3C/svg%3E");
+    background-size: 320px var(--tile);
+    will-change: transform;
+    animation: fall 620ms linear infinite;
+  }
+
+  .rain--far {
+    --tile: 300px;
+
+    background-size: 200px var(--tile);
+    opacity: 0.55;
+    animation-duration: 760ms;
+  }
+
+  .rain--near {
+    opacity: 0.65;
+  }
+
+  :global([data-period='night']) .rain {
+    opacity: 0.35;
+  }
+
+  :global([data-weather='rain']) .rain,
+  :global([data-weather='storm']) .rain {
+    display: block;
+  }
+
+  .lightning {
+    display: none;
+    background: radial-gradient(circle at 74% 24%, #fff, transparent 60%);
+    opacity: 0;
+    animation: flash 11s ease-out infinite;
+  }
+
+  :global([data-weather='storm']) .lightning {
+    display: block;
+  }
+
+  .field {
+    stroke: var(--field-edge);
+    stroke-linejoin: round;
+    stroke-width: 2.5;
+  }
+
+  .field--young {
+    fill: var(--field-young);
+  }
+
+  .field--green {
+    fill: var(--field-green);
+  }
+
+  .field--deep {
+    fill: var(--field-deep);
+  }
+
+  .field--ripe {
+    fill: var(--field-ripe);
+  }
+
+  .field--water {
+    fill: var(--field-water);
+  }
+
+  .field--cloth-nila {
+    fill: var(--field-cloth-nila);
+  }
+
+  .field--cloth-langit {
+    fill: var(--field-cloth-langit);
+  }
+
+  .field-stitch {
+    fill: none;
+    stroke: var(--field-stitch);
+    stroke-dasharray: 7 6;
+    stroke-linecap: round;
+    stroke-width: 1.3;
+    opacity: 0.55;
+  }
+
+  #seedlings path {
+    fill: none;
+    stroke: var(--field-deep);
+    stroke-linecap: round;
+    stroke-width: 1.5;
+  }
+
+  #lurik path {
+    stroke: var(--field-stitch);
+    stroke-width: 1;
+    opacity: 0.35;
+  }
+
+  .road {
+    fill: var(--road);
+  }
+
+  .road-edge {
+    stroke: var(--field-edge);
+    stroke-width: 4;
+  }
+
+  .cyclist {
+    bottom: calc(133 * var(--unit));
+    left: 0;
+    width: calc(128 * var(--unit));
+    animation: ride 48s linear infinite;
+    animation-delay: -17s;
+    will-change: transform;
+  }
+
+  @keyframes ride {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(100cqw);
+    }
+  }
+
+  @keyframes drift {
+    from {
+      transform: translateX(24cqw);
+    }
+    to {
+      transform: translateX(-110cqw);
+    }
+  }
+
+  @keyframes fall {
+    to {
+      transform: translateY(var(--tile));
+    }
+  }
+
+  /* Satu kilat lembut tiap sebelas detik, tidak berkedip cepat. */
+  @keyframes flash {
+    0%,
+    90%,
+    100% {
+      opacity: 0;
+    }
+    92% {
+      opacity: 0.38;
+    }
+  }
+
+  @media (max-width: 48rem) {
+    .landscape {
+      --shift: 160;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cyclist,
+    .cloud,
+    .rain,
+    .lightning {
+      animation: none;
+    }
+
+    .cyclist {
+      left: 38%;
+    }
+  }
+</style>

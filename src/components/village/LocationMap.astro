@@ -1,0 +1,76 @@
+---
+/** Peta Google yang baru dimuat saat pengunjung menggulir ke dekatnya. */
+import Button from '@/components/ui/Button.astro';
+import { contact, createMapEmbedHref } from '@/data/contact';
+import { getCopy, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { village, visit } = getCopy(locale);
+---
+
+<section class="container location-map">
+  <div class="heading">
+    <div>
+      <h2>{village.mapTitle}</h2>
+      <p>{contact.address}</p>
+    </div>
+    <div class="actions">
+      <Button href={contact.directionsHref} size="small">{visit.directions}</Button>
+      <a class="text-link" href={contact.mapHref}>{village.mapOpen}</a>
+    </div>
+  </div>
+  <iframe
+    src={createMapEmbedHref(locale)}
+    title={village.mapLabel}
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"
+    allowfullscreen></iframe>
+</section>
+
+<style>
+  .location-map {
+    margin-top: clamp(3rem, 6vw, 5rem);
+  }
+
+  .heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.25rem 3rem;
+    margin-bottom: 1.5rem;
+  }
+
+  h2 {
+    font-size: clamp(1.875rem, 1.5rem + 1.6vw, 2.875rem);
+  }
+
+  p {
+    margin-top: 0.5rem;
+    color: var(--ink-soft);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+  }
+
+  iframe {
+    display: block;
+    width: 100%;
+    height: clamp(22rem, 46vw, 36rem);
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--surface-sunken);
+  }
+
+  :global([data-theme='dark']) iframe {
+    filter: brightness(0.82);
+  }
+</style>

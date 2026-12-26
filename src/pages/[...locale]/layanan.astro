@@ -1,0 +1,246 @@
+---
+import PageIntro from '@/components/ui/PageIntro.astro';
+import SearchField from '@/components/ui/SearchField.astro';
+import { contact } from '@/data/contact';
+import { serviceCategories, type Service } from '@/data/services';
+import { getCopy, localeStaticPaths, toLocale } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+export const getStaticPaths = localeStaticPaths;
+
+const locale = toLocale(Astro.params.locale);
+const { nav, services } = getCopy(locale);
+
+const createNameKeywords = ({ name }: Service) => `${name.id} ${name.en}`.toLowerCase();
+const createRequirementKeywords = ({ groups }: Service) =>
+  groups
+    .flatMap(({ items }) => items[locale])
+    .join(' ')
+    .toLowerCase();
+---
+
+<BaseLayout locale={locale} title={nav.services} description={services.lead}>
+  <PageIntro title={services.title} lead={services.lead} />
+
+  <div class="container layout">
+    <div data-services>
+      <SearchField
+        id="service-search"
+        label={services.search}
+        placeholder={services.searchPlaceholder}
+      />
+
+      {
+        serviceCategories.map(({ id, name, services: categoryServices }) => (
+          <section id={id} data-service-category>
+            <h2>{name[locale]}</h2>
+            {categoryServices.map((service) => (
+              <details
+                id={service.id}
+                data-service
+                data-name={createNameKeywords(service)}
+                data-requirements={createRequirementKeywords(service)}
+              >
+                <summary>{service.name[locale]}</summary>
+                <div class="requirements">
+                  {service.note && <p>{service.note[locale]}</p>}
+                  {service.groups.map(({ title, items }) => (
+                    <>
+                      {title && <h3>{title[locale]}</h3>}
+                      <ul>
+                        {items[locale].map((item) => (
+                          <li>{item}</li>
+                        ))}
+                      </ul>
+                    </>
+                  ))}
+                </div>
+              </details>
+            ))}
+          </section>
+        ))
+      }
+      <p class="empty" role="status" data-empty hidden>{services.empty}</p>
+    </div>
+
+    <aside>
+      <h2>{services.hoursTitle}</h2>
+      <dl>
+        {
+          services.hours.map(({ days, time }) => (
+            <div>
+              <dt>{days}</dt>
+              <dd class="tabular">{time}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <h2>{services.placeTitle}</h2>
+      <p>
+        {contact.address}<br />
+        <a class="text-link" href={contact.phone.href}>{contact.phone.label}</a>
+      </p>
+      <p class="source-note">{services.note}</p>
+    </aside>
+  </div>
+</BaseLayout>
+
+<script>
+  import '@/scripts/services';
+</script>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: 8fr 4fr;
+    gap: 3rem clamp(2rem, 6vw, 6rem);
+    align-items: start;
+    padding-bottom: var(--section-space);
+  }
+
+  section {
+    margin-top: 2.75rem;
+  }
+
+  section h2 {
+    margin-bottom: 0.75rem;
+    font-size: clamp(1.625rem, 1.4rem + 0.9vw, 2.125rem);
+  }
+
+  details {
+    border-top: 1px solid var(--line);
+    interpolate-size: allow-keywords;
+  }
+
+  details:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3.5rem;
+    padding-block: 0.75rem;
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    content: '';
+    flex: none;
+    width: 0.625rem;
+    height: 0.625rem;
+    margin-right: 0.375rem;
+    border: solid var(--accent-text);
+    border-width: 0 2px 2px 0;
+    transform: translateY(-25%) rotate(45deg);
+    transition: transform 240ms var(--ease-out);
+  }
+
+  details[open] summary::after {
+    transform: translateY(25%) rotate(225deg);
+  }
+
+  summary:hover {
+    color: var(--accent-text);
+  }
+
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 260ms var(--ease-out),
+      content-visibility 260ms allow-discrete;
+  }
+
+  details[open]::details-content {
+    height: auto;
+  }
+
+  .requirements {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 42rem;
+    padding-bottom: 1.5rem;
+    color: var(--ink-soft);
+  }
+
+  .requirements h3 {
+    margin-top: 0.5rem;
+    color: var(--ink);
+    font-size: 1.1875rem;
+  }
+
+  .requirements li {
+    position: relative;
+    padding-left: 1.5rem;
+  }
+
+  .requirements li + li {
+    margin-top: 0.375rem;
+  }
+
+  .requirements li::before {
+    content: '';
+    position: absolute;
+    top: 0.8em;
+    left: 0;
+    width: 0.875rem;
+    border-top: 2px solid var(--accent-text);
+  }
+
+  .empty {
+    margin-top: 2rem;
+    font-size: var(--step-lead);
+  }
+
+  aside {
+    position: sticky;
+    top: calc(var(--header-height) + 2rem);
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  aside h2 {
+    font-size: var(--step-h3);
+  }
+
+  aside h2:not(:first-child) {
+    margin-top: 1.25rem;
+  }
+
+  dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  dd {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  aside .source-note {
+    margin-top: 1rem;
+  }
+
+  @media (max-width: 60rem) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    aside {
+      position: static;
+      order: -1;
+    }
+  }
+</style>

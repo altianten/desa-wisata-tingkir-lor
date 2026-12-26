@@ -1,0 +1,88 @@
+---
+import YearChart from '@/components/ui/YearChart.astro';
+import { cityVisitors, countVisitors, villageVisitors } from '@/data/visitors';
+import { formatNumber, getCopy, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { visitors } = getCopy(locale);
+const previous = villageVisitors[villageVisitors.length - 2];
+const latest = villageVisitors[villageVisitors.length - 1];
+const growth = Math.round((countVisitors(latest) / countVisitors(previous) - 1) * 100);
+const toYearTotals = (years: typeof villageVisitors) =>
+  years.map((year) => ({ year: year.year, value: countVisitors(year) }));
+---
+
+<section class="section section--band">
+  <div class="container layout">
+    <div>
+      <h2>{visitors.title}</h2>
+      <p class="total">
+        <strong>{formatNumber(locale, countVisitors(latest))}</strong>
+        {visitors.totalLabel(latest.year)}
+      </p>
+      <p class="lead">{visitors.text(growth, previous.foreign, latest.foreign)}</p>
+    </div>
+    <div class="charts">
+      <YearChart locale={locale} title={visitors.villageChart} years={toYearTotals(villageVisitors)} />
+      <YearChart locale={locale} title={visitors.cityChart} years={toYearTotals(cityVisitors)} />
+    </div>
+    <p class="source-note">
+      {visitors.source}{' '}
+      <a href="https://doi.org/10.14710/jppmr.v8i3.24138">{visitors.sourceLink}</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 3rem clamp(2rem, 6vw, 6rem);
+  }
+
+  .total {
+    margin-top: 1.75rem;
+  }
+
+  .total strong {
+    display: block;
+    color: var(--highlight);
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 2.2rem + 3vw, 5rem);
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .lead {
+    margin-top: 1.25rem;
+  }
+
+  /* Skala tiap diagram berdiri sendiri, jadi keduanya dipisah dengan jelas. */
+  .charts {
+    display: grid;
+    grid-template-columns: 2fr 5fr;
+    gap: 2.5rem clamp(2rem, 4vw, 4rem);
+    align-items: end;
+  }
+
+  .source-note {
+    grid-column: 1 / -1;
+  }
+
+  @media (max-width: 64rem) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 36rem) {
+    .charts {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

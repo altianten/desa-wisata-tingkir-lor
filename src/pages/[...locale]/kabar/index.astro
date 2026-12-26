@@ -1,0 +1,77 @@
+---
+import NewsList from '@/components/ui/NewsList.astro';
+import PageIntro from '@/components/ui/PageIntro.astro';
+import { newsArticles, newsTopicIds, newsTopics } from '@/data/news';
+import { getCopy, localeStaticPaths, toLocale } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+export const getStaticPaths = localeStaticPaths;
+
+const locale = toLocale(Astro.params.locale);
+const { nav, news } = getCopy(locale);
+const PAGE_SIZE = 12;
+---
+
+<BaseLayout locale={locale} title={nav.news} description={news.lead}>
+  <PageIntro title={news.title} lead={news.lead} />
+
+  <div class="container news" data-news data-page-size={PAGE_SIZE}>
+    <div class="topics" role="group" aria-label={news.filterLabel}>
+      <button type="button" aria-pressed="true" data-topic-filter="">{news.allTopics}</button>
+      {
+        newsTopicIds.map((topic) => (
+          <button type="button" aria-pressed="false" data-topic-filter={topic}>
+            {newsTopics[topic][locale]}
+          </button>
+        ))
+      }
+    </div>
+    <NewsList locale={locale} articles={newsArticles} visibleCount={PAGE_SIZE} />
+    <button class="load-more" type="button" data-load-more>{news.loadMore}</button>
+  </div>
+</BaseLayout>
+
+<script>
+  import '@/scripts/news-filter';
+</script>
+
+<style>
+  .news {
+    padding-bottom: var(--section-space);
+  }
+
+  .topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.75rem;
+  }
+
+  button {
+    min-height: 2.75rem;
+    padding: 0.375rem 1rem;
+    border: 1px solid var(--ink-soft);
+    border-radius: var(--radius);
+    background: transparent;
+    font-size: var(--step-small);
+    font-weight: 600;
+  }
+
+  button:hover {
+    background: var(--surface);
+  }
+
+  button[aria-pressed='true'] {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .load-more {
+    display: block;
+    min-height: 3.25rem;
+    margin: 2rem auto 0;
+    padding-inline: 1.75rem;
+    font-size: var(--step-body);
+  }
+</style>

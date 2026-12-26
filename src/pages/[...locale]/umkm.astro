@@ -1,0 +1,229 @@
+---
+import PageIntro from '@/components/ui/PageIntro.astro';
+import SearchField from '@/components/ui/SearchField.astro';
+import { businessCategories, businesses, categoryIds } from '@/data/businesses';
+import { hamlets } from '@/data/hamlets';
+import { getCopy, localeStaticPaths, toLocale } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+export const getStaticPaths = localeStaticPaths;
+
+const locale = toLocale(Astro.params.locale);
+const { directory, nav, news } = getCopy(locale);
+const PAGE_SIZE = 24;
+const hamletNames = new Map(hamlets.map(({ id, name }) => [id, name]));
+---
+
+<BaseLayout locale={locale} title={nav.businesses} description={directory.lead}>
+  <PageIntro title={directory.title} lead={directory.lead} />
+
+  <div class="container" data-directory data-page-size={PAGE_SIZE}>
+    <form class="filters" role="search" data-filters>
+      <SearchField
+        id="business-search"
+        label={directory.search}
+        placeholder={directory.searchPlaceholder}
+      />
+      <div class="select">
+        <label for="business-category">{directory.category}</label>
+        <select id="business-category" name="jenis">
+          <option value="">{directory.allCategories}</option>
+          {
+            categoryIds.map((category) => (
+              <option value={category}>{businessCategories[category][locale]}</option>
+            ))
+          }
+        </select>
+      </div>
+      <div class="select">
+        <label for="business-hamlet">{directory.hamlet}</label>
+        <select id="business-hamlet" name="dusun">
+          <option value="">{directory.allHamlets}</option>
+          {hamlets.map(({ id, name }) => <option value={id}>{name}</option>)}
+        </select>
+      </div>
+    </form>
+
+    <p class="status" role="status">
+      <span><strong class="tabular" data-count>{businesses.length}</strong> {directory.resultCount}</span>
+      <button type="button" data-reset hidden>{directory.reset}</button>
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{directory.columns.name}</th>
+          <th scope="col">{directory.columns.product}</th>
+          <th scope="col">{directory.columns.address}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          businesses.map(({ name, owner, product, category, hamlet, rt, rw }) => (
+            <tr
+              data-category={category}
+              data-hamlet={hamlet}
+              data-keywords={[name, owner, product, businessCategories[category][locale]].join(' ').toLowerCase()}
+            >
+              <th scope="row">
+                {name}
+                <span>{owner}</span>
+              </th>
+              <td>{product}</td>
+              <td>
+                {hamletNames.get(hamlet)}, <span class="nowrap">RT {rt} RW {rw}</span>
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+    <button class="load-more" type="button" data-load-more hidden>{news.loadMore}</button>
+    <p class="empty" data-empty hidden>{directory.empty}</p>
+    <p class="source-note">{directory.source}</p>
+  </div>
+</BaseLayout>
+
+<script>
+  import '@/scripts/directory';
+</script>
+
+<style>
+  .filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .select {
+    display: grid;
+    gap: 0.375rem;
+  }
+
+  label {
+    font-size: var(--step-small);
+    font-weight: 600;
+  }
+
+  select {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--ink-soft);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .status {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    min-height: 2.75rem;
+    margin-block: 1.5rem 0.75rem;
+  }
+
+  .status button {
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent-text);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  thead th {
+    padding-block: 0.5rem;
+    border-bottom: 2px solid var(--ink);
+    font-size: var(--step-small);
+  }
+
+  tbody tr {
+    border-bottom: 1px solid var(--line);
+  }
+
+  tbody tr:hover {
+    background: var(--surface);
+  }
+
+  tbody th,
+  td {
+    padding: 0.75rem 1.5rem 0.75rem 0;
+    vertical-align: top;
+  }
+
+  tbody th {
+    font-weight: 700;
+  }
+
+  tbody th span {
+    display: block;
+    color: var(--ink-soft);
+    font-size: var(--step-small);
+    font-weight: 400;
+  }
+
+  .nowrap {
+    white-space: nowrap;
+  }
+
+  .load-more {
+    display: block;
+    min-height: 3.25rem;
+    margin: 2rem auto 0;
+    padding: 0.375rem 1.75rem;
+    border: 1px solid var(--ink-soft);
+    border-radius: var(--radius);
+    background: transparent;
+    font-weight: 600;
+  }
+
+  .load-more:hover {
+    background: var(--surface);
+  }
+
+  .empty {
+    padding-block: 2.5rem;
+    font-size: var(--step-lead);
+  }
+
+  .source-note {
+    padding-block: 1.5rem var(--section-space);
+  }
+
+  @media (max-width: 48rem) {
+    .filters {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .filters > :global(:first-child) {
+      grid-column: 1 / -1;
+    }
+
+    thead {
+      display: none;
+    }
+
+    tbody tr {
+      display: grid;
+      padding-block: 0.75rem;
+    }
+
+    tbody th,
+    td {
+      padding: 0.125rem 0;
+    }
+
+    td:last-child {
+      color: var(--ink-soft);
+      font-size: var(--step-small);
+    }
+  }
+</style>

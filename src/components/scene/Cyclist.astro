@@ -1,0 +1,84 @@
+---
+/** Pesepeda bercaping dengan sepeda onthel, menghadap ke kanan. */
+const wheels = [30, 104];
+---
+
+<svg viewBox="0 0 134 124">
+  {
+    wheels.map((centerX) => (
+      <g class="wheel" style={`transform-origin: ${centerX}px 96px`}>
+        <circle cx={centerX} cy="96" r="24" />
+        <path d={`M${centerX} 72v48M${centerX - 24} 96h48M${centerX - 17} 79l34 34M${centerX + 17} 79l-34 34`} />
+      </g>
+    ))
+  }
+  <path class="frame" d="M30 96 52 58l34 2 18 36M52 58l12 38-34 0M64 96l22-36M86 60l-3-14 12-3M46 54h13"></path>
+  <path class="basket" d="M94 46h22l-4 17H98z"></path>
+  <path class="leg leg--back" d="M55 54c10 4 18 8 19 18l-6 26"></path>
+  <path class="leg" d="M54 54c12 0 22 6 21 16l-9 22 7 3"></path>
+  <path class="shirt" d="M46 56c-3-14 2-30 14-34 8-2 12 4 11 10l-7 26z"></path>
+  <path class="arm" d="M64 32c4 8 10 13 24 14"></path>
+  <circle class="face" cx="69" cy="17" r="7"></circle>
+  <path class="hat" d="M50 16 70 2l20 14c-12 4-28 4-40 0z"></path>
+</svg>
+
+<style>
+  svg {
+    width: 100%;
+    overflow: visible;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .wheel {
+    stroke: var(--rider);
+    stroke-width: 3;
+    animation: roll 2.6s linear infinite;
+  }
+
+  .wheel path {
+    stroke-width: 0.8;
+  }
+
+  .frame {
+    stroke: var(--rider);
+    stroke-width: 3.4;
+  }
+
+  .basket {
+    fill: #a89468;
+  }
+
+  .leg {
+    stroke: #24477c;
+    stroke-width: 7;
+  }
+
+  .leg--back {
+    stroke: #1a3156;
+  }
+
+  .shirt {
+    fill: #f7cf3f;
+  }
+
+  .arm {
+    stroke: #e6bc2b;
+    stroke-width: 6;
+  }
+
+  .face {
+    fill: #a86b45;
+  }
+
+  .hat {
+    fill: #f3e6b8;
+  }
+
+  @keyframes roll {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+</style>

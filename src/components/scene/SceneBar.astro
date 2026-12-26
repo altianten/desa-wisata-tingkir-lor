@@ -1,0 +1,95 @@
+---
+/** Baris di bawah pemandangan: tombol suasana, serta waktu dan cuaca. */
+import { getCopy, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { scene } = getCopy(Astro.props.locale);
+---
+
+<div class="scene-bar">
+  <div class="container bar">
+    <button type="button" role="switch" aria-checked="true" data-scene-toggle>
+      <span class="track" aria-hidden="true"></span>
+      {scene.toggle}
+    </button>
+    <p data-scene-status hidden>
+      <strong class="tabular" data-scene-time></strong><span data-scene-weather data-labels={JSON.stringify(scene.weather)}></span>.{' '}
+      <small>{scene.source} <a href="https://open-meteo.com/">Open-Meteo</a></small>
+    </p>
+  </div>
+</div>
+
+<style>
+  .scene-bar {
+    position: relative;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+    font-size: var(--step-small);
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1.5rem;
+    min-height: 3.5rem;
+    padding-block: 0.375rem;
+  }
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-weight: 600;
+  }
+
+  .track {
+    width: 2.5rem;
+    height: 1.5rem;
+    padding: 3px;
+    border: 2px solid var(--ink-soft);
+    border-radius: 999px;
+  }
+
+  .track::before {
+    content: '';
+    display: block;
+    height: 100%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--ink-soft);
+    transition: transform 220ms var(--ease-out);
+  }
+
+  [aria-checked='true'] .track {
+    border-color: var(--accent-text);
+    background: var(--accent-text);
+  }
+
+  [aria-checked='true'] .track::before {
+    background: var(--bg);
+    transform: translateX(1rem);
+  }
+
+  small {
+    color: var(--ink-soft);
+    font-size: 0.8125rem;
+  }
+
+  @media (max-width: 48rem) {
+    .bar {
+      padding-block: 0.625rem;
+    }
+
+    small {
+      font-size: 0.875rem;
+    }
+  }
+</style>

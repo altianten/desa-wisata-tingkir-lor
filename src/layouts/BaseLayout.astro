@@ -1,0 +1,83 @@
+---
+import '@fontsource-variable/anek-latin/standard.css';
+import '@fontsource-variable/plus-jakarta-sans/wght.css';
+import '@/styles/tokens.css';
+import '@/styles/base.css';
+import SiteFooter from '@/components/layout/SiteFooter.astro';
+import SiteHeader from '@/components/layout/SiteHeader.astro';
+import { getCopy, localePath, locales, stripLocale, type Locale } from '@/i18n';
+import { stripBase, withBase } from '@/lib/url';
+
+interface Props {
+  locale: Locale;
+  title?: string;
+  description?: string;
+}
+
+const { locale, title, description } = Astro.props;
+const copy = getCopy(locale);
+// Halaman 404 hanya satu, jadi tautan bahasanya diarahkan ke beranda.
+const isNotFound = stripBase(Astro.url.pathname).startsWith('/404');
+const path = isNotFound ? '/' : stripLocale(Astro.url.pathname);
+const pageTitle = title ? `${title} · ${copy.site.name}` : `${copy.site.name}, ${copy.site.tagline}`;
+const pageDescription = description ?? copy.site.description;
+const absoluteUrl = (pathname: string) => new URL(pathname, Astro.site).href;
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={absoluteUrl(withBase('/share.jpg'))} />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <link rel="canonical" href={absoluteUrl(localePath(locale, path))} />
+    {
+      locales.map((alternate) => (
+        <link rel="alternate" hreflang={alternate} href={absoluteUrl(localePath(alternate, path))} />
+      ))
+    }
+    <script is:inline>
+      // Dijalankan sebelum halaman digambar supaya tema tidak berkedip.
+      const savedTheme = localStorage.getItem('tingkirlor:theme');
+      const systemTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = savedTheme ?? systemTheme;
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{copy.nav.skip}</a>
+    <SiteHeader locale={locale} path={path} />
+    <main id="main" tabindex="-1"><slot /></main>
+    <SiteFooter locale={locale} />
+    <script>
+      import '@/scripts/theme';
+    </script>
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    z-index: 20;
+    top: 0.5rem;
+    left: 0.5rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: var(--accent-ink);
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus {
+    transform: none;
+  }
+
+  main {
+    outline: none;
+  }
+</style>

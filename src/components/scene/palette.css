@@ -1,0 +1,146 @@
+/*
+ * Warna pemandangan beranda. Mengikuti waktu di Tingkir Lor (data-period) dan
+ * cuaca (data-weather), bukan mode gelap/terang, jadi dipisah dari tokens.css.
+ */
+[data-scene] {
+  --merapi: #93b4d2;
+  --merapi-shade: #80a5c7;
+  --merbabu: #6d96bf;
+  --merbabu-shade: #5a83ad;
+  --merbabu-ridge: #8db1d2;
+  --haze: #e3eee6;
+  --trees-far: #8db892;
+  --trees: #4f8058;
+  --house-wall: #f7f2e2;
+  --house-roof: #47617f;
+  --house-window: #8fa9c0;
+  --scene-ink: #14233f;
+  --sky-top: #8fc1e3;
+  --sky-mid: #c9e2ee;
+  --sky-low: #f7ecd4;
+  --sky-mid-stop: 42%;
+  --overcast: 0%;
+  --overcast-top: #a9b7c2;
+  --overcast-low: #dbe1e2;
+  --cloud: #ffffff;
+  --sun: #ffdc7c;
+  --weather-light: 1;
+  --weather-color: 1;
+
+  --field-young: #a9c16a;
+  --field-green: #82a659;
+  --field-deep: #5c8a50;
+  --field-ripe: #ecd05c;
+  --field-water: #bfdae0;
+  --field-cloth-nila: #2f5288;
+  --field-cloth-langit: #8fb0cf;
+  --field-edge: #4b7148;
+  --field-stitch: #f6f3df;
+  --road: #d8d3c3;
+}
+
+[data-scene][data-period='dawn'] {
+  --merapi: #a9b4d0;
+  --merapi-shade: #99a5c5;
+  --merbabu: #7489b3;
+  --merbabu-shade: #637aa5;
+  --merbabu-ridge: #9aa9cb;
+  --haze: #f3dfd6;
+  --trees-far: #8ba58f;
+  --trees: #527a5e;
+  --house-wall: #f6ead9;
+  --house-roof: #4f6080;
+  --house-window: #f7dc8a;
+  --sky-top: #9dbbdc;
+  --sky-mid: #f0d5cf;
+  --sky-low: #f8e6c4;
+  --cloud: #fff1e6;
+  --sun: #ffe0a0;
+}
+
+[data-scene][data-period='dusk'] {
+  --merapi: #6a6290;
+  --merapi-shade: #5f5887;
+  --merbabu: #4b4a7c;
+  --merbabu-shade: #40406f;
+  --merbabu-ridge: #6c6696;
+  --haze: #c79bab;
+  --trees-far: #55686a;
+  --trees: #33504c;
+  --house-wall: #cdbdc0;
+  --house-roof: #2c3558;
+  --house-window: #ffdc7c;
+  --scene-ink: #fdf3e7;
+  --sky-top: #28345f;
+  --sky-mid: #64436d;
+  --sky-mid-stop: 54%;
+  --sky-low: #dfb0ae;
+  --overcast-top: #333c58;
+  --overcast-low: #7a6e80;
+  --cloud: #a5708a;
+  --sun: #ffe0a6;
+}
+
+[data-scene][data-period='night'] {
+  --merapi: #2b4371;
+  --merapi-shade: #243a64;
+  --merbabu: #2a4272;
+  --merbabu-shade: #20355e;
+  --merbabu-ridge: #3f5b8f;
+  --haze: #33496f;
+  --trees-far: #1e3a40;
+  --trees: #16302f;
+  --house-wall: #5d6f8e;
+  --house-roof: #101c33;
+  --house-window: #ffd966;
+  --scene-ink: #edf0eb;
+  --sky-top: #0a1224;
+  --sky-mid: #14264a;
+  --sky-low: #33496f;
+  --overcast-top: #131b2b;
+  --overcast-low: #2b374c;
+  --cloud: #3a5077;
+}
+
+/* Sawah ikut meredup bersama hari. */
+[data-scene][data-period='dusk'] {
+  --field-young: #6f8150;
+  --field-green: #566f48;
+  --field-deep: #435c39;
+  --field-ripe: #928a5c;
+  --field-water: #8f8ea6;
+  --field-cloth-nila: #2c4270;
+  --field-cloth-langit: #5b6f95;
+  --field-edge: #33482f;
+  --field-stitch: #e6d3b8;
+  --road: #94848a;
+}
+
+[data-scene][data-period='night'] {
+  --field-young: #3d5a3a;
+  --field-green: #2f4c35;
+  --field-deep: #223c2e;
+  --field-ripe: #55603c;
+  --field-water: #2f4a70;
+  --field-cloth-nila: #22406f;
+  --field-cloth-langit: #3a567f;
+  --field-edge: #182c23;
+  --field-stitch: #93a58c;
+  --road: #4a5362;
+}
+
+[data-scene]:is([data-weather='cloudy'], [data-weather='fog']) {
+  --overcast: 82%;
+  --weather-light: 0.95;
+  --weather-color: 0.7;
+}
+
+[data-scene]:is([data-weather='rain'], [data-weather='storm']) {
+  --overcast: 100%;
+  --weather-light: 0.8;
+  --weather-color: 0.6;
+}
+
+[data-scene]:is([data-weather='rain'], [data-weather='storm']):not([data-period='night']) {
+  --cloud: color-mix(in srgb, var(--overcast-top) 78%, #ffffff);
+}

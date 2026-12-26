@@ -1,0 +1,127 @@
+---
+/**
+ * Tombol tema berupa pemandangan kecil: matahari terbenam di balik gunung
+ * dan bulan naik menggantikannya. Logikanya ada di scripts/theme.ts.
+ */
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label={label} data-theme-toggle>
+  <span class="sky">
+    <span class="night"></span>
+    <span class="orb orb--sun"></span>
+    <span class="orb orb--moon"></span>
+    <svg viewBox="0 0 76 38" aria-hidden="true">
+      <path class="hill" d="M4 38c12-3 20-14 28-20 3-2 5-1 7 0 9 6 16 17 33 20z"></path>
+      <path class="paddy" d="M0 31c22-4 52-4 76 0v7H0z"></path>
+    </svg>
+  </span>
+</button>
+
+<style>
+  .theme-toggle {
+    display: grid;
+    place-items: center;
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .sky {
+    position: relative;
+    display: block;
+    width: 76px;
+    height: 38px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: linear-gradient(#8fc3e2, #fbe6b4);
+    box-shadow: 0 0 0 1px var(--line);
+    isolation: isolate;
+  }
+
+  .sky > * {
+    position: absolute;
+  }
+
+  .night {
+    inset: 0;
+    background:
+      radial-gradient(circle at 16px 10px, #fff 0 0.8px, transparent 1.3px),
+      radial-gradient(circle at 34px 7px, #ffe9b8 0 1px, transparent 1.5px),
+      radial-gradient(circle at 63px 13px, #fff 0 0.8px, transparent 1.3px),
+      linear-gradient(#0b1530, #3b5180);
+    opacity: 0;
+  }
+
+  .orb {
+    top: 6px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+  }
+
+  .orb--sun {
+    left: 10px;
+    background: #ffc83d;
+    box-shadow: 0 0 8px 2px rgb(255 216 110 / 0.7);
+  }
+
+  .orb--moon {
+    right: 10px;
+    background: #f5eed6;
+    box-shadow: inset -5px -2px 0 #cfc7a8;
+    transform: translate(-16px, 34px);
+  }
+
+  svg {
+    inset: 0;
+  }
+
+  .hill {
+    fill: #4f7799;
+  }
+
+  .paddy {
+    fill: #6f9a45;
+  }
+
+  .night,
+  .orb {
+    transition:
+      transform 650ms var(--ease-out),
+      opacity 450ms ease;
+  }
+
+  .theme-toggle:hover .orb--sun {
+    transform: translateY(3px);
+  }
+
+  :global([data-theme='dark']) .night {
+    opacity: 1;
+  }
+
+  :global([data-theme='dark']) .orb--sun {
+    transform: translate(18px, 34px);
+  }
+
+  :global([data-theme='dark']) .orb--moon {
+    transform: none;
+  }
+
+  :global([data-theme='dark']) .theme-toggle:hover .orb--moon {
+    transform: translateY(3px);
+  }
+
+  :global([data-theme='dark']) .hill {
+    fill: #1d3354;
+  }
+
+  :global([data-theme='dark']) .paddy {
+    fill: #2b4a35;
+  }
+</style>

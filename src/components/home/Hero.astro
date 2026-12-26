@@ -1,0 +1,100 @@
+---
+import Landscape from '@/components/scene/Landscape.astro';
+import SceneBar from '@/components/scene/SceneBar.astro';
+import Button from '@/components/ui/Button.astro';
+import { getCopy, localePath, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { hero } = getCopy(locale);
+---
+
+<section class="hero" data-scene data-period="day" data-weather="partly">
+  <div class="view">
+    <Landscape />
+    <div class="container text">
+      <h1>{hero.title}</h1>
+      <p>{hero.lead}</p>
+      <div class="actions">
+        <Button href={localePath(locale, '/kunjungan/')}>{hero.primaryAction}</Button>
+        <Button href="#gowes" variant="outline">{hero.secondaryAction}</Button>
+      </div>
+    </div>
+  </div>
+  <SceneBar locale={locale} />
+  <script is:inline>
+    // Tebakan awal dari jam WIB supaya langitnya tidak berganti setelah halaman tampil.
+    // Selanjutnya diatur scripts/scene.ts, lengkap dengan jam matahari dan cuaca.
+    {
+      const isLive = localStorage.getItem('tingkirlor:scene') !== 'off';
+      const isDark = document.documentElement.dataset.theme === 'dark';
+      const hour = (Date.now() / 3600000 + 7) % 24;
+      const period =
+        hour < 5 || hour >= 18.25 ? 'night' : hour < 6.3 ? 'dawn' : hour < 17 ? 'day' : 'dusk';
+      const fixedPeriod = isDark ? 'night' : 'day';
+      document.currentScript.parentElement.dataset.period = isLive ? period : fixedPeriod;
+    }
+  </script>
+</section>
+
+<script>
+  import '@/scripts/scene';
+</script>
+
+<style>
+  .view {
+    position: relative;
+    min-height: clamp(38rem, calc(100svh - var(--header-height) - 3.5rem), 62rem);
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .text {
+    position: relative;
+    color: var(--scene-ink);
+    padding-top: clamp(2rem, 6svh, 4.5rem);
+  }
+
+  h1 {
+    max-width: 9.5em;
+    line-height: 0.96;
+  }
+
+  p {
+    max-width: 33rem;
+    margin-top: 1.25rem;
+    font-size: var(--step-lead);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+
+  /* Di layar sempit pemandangan turun ke bawah teks, langitnya tetap menyambung. */
+  @media (max-width: 48rem) {
+    .view {
+      min-height: 0;
+      padding-bottom: min(105vw, 30rem);
+      background: color-mix(in srgb, var(--overcast-top) var(--overcast), var(--sky-top));
+    }
+
+    .view :global(.landscape) {
+      inset: auto 0 0;
+      height: min(125vw, 36rem);
+      background: linear-gradient(var(--sky-top), var(--sky-mid) 36%, var(--sky-low) 66%);
+      mask-image: linear-gradient(transparent, #000 16%);
+    }
+
+    .text {
+      padding-bottom: 1rem;
+    }
+  }
+</style>

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.env
+.claude/
+# Hanya untuk di laptop: cadangan desain dan hasil scraping mentah.
+design-backup/
+data/scrape/

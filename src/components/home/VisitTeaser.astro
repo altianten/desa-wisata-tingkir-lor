@@ -1,0 +1,74 @@
+---
+import Button from '@/components/ui/Button.astro';
+import { contact } from '@/data/contact';
+import { getCopy, localePath, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { visitTeaser } = getCopy(locale);
+---
+
+<section class="section section--band">
+  <div class="container layout">
+    <div>
+      <h2>{visitTeaser.title}</h2>
+      <p class="lead">{visitTeaser.text}</p>
+    </div>
+    <div class="actions">
+      <a class="phone" href={contact.phone.href}>
+        <span>{visitTeaser.call}</span>
+        <strong>{contact.phone.label}</strong>
+      </a>
+      <Button href={localePath(locale, '/kunjungan/')}>{visitTeaser.guide}</Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 2.5rem clamp(2rem, 5vw, 5rem);
+    align-items: end;
+  }
+
+  .lead {
+    margin-top: 1.25rem;
+  }
+
+  .actions {
+    display: grid;
+    gap: 1.5rem;
+    justify-items: start;
+  }
+
+  .phone {
+    text-decoration: none;
+  }
+
+  .phone span {
+    display: block;
+    color: var(--band-soft);
+  }
+
+  .phone strong {
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 1.5rem + 2.5vw, 3.5rem);
+    font-stretch: 84%;
+    line-height: 1.1;
+  }
+
+  .phone:hover strong {
+    text-decoration: underline 2px var(--highlight);
+    text-underline-offset: 0.15em;
+  }
+
+  @media (max-width: 56rem) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

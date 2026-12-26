@@ -1,0 +1,48 @@
+---
+import Quilt from '@/components/ui/Quilt.astro';
+
+interface Props {
+  title: string;
+  lead: string;
+}
+
+const { title, lead } = Astro.props;
+---
+
+<header class="container page-intro">
+  <div>
+    <h1>{title}</h1>
+    <p class="lead">{lead}</p>
+    <slot />
+  </div>
+  <div class="quilt"><Quilt /></div>
+</header>
+
+<style>
+  .page-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(17rem, 28vw, 25rem);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+    padding-block: clamp(3rem, 7vw, 6rem) clamp(2rem, 4vw, 3.5rem);
+  }
+
+  h1 {
+    max-width: 14em;
+    font-size: clamp(2.625rem, 1.9rem + 3.2vw, 4.75rem);
+  }
+
+  .lead {
+    margin-top: 1.25rem;
+  }
+
+  @media (max-width: 56rem) {
+    .page-intro {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .quilt {
+      display: none;
+    }
+  }
+</style>

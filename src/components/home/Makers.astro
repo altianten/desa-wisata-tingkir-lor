@@ -1,0 +1,125 @@
+---
+import bakpiaKitchen from '@/assets/photos/bakpia-kitchen.jpg';
+import tailor from '@/assets/photos/tailor.jpg';
+import Button from '@/components/ui/Button.astro';
+import Photo from '@/components/ui/Photo.astro';
+import { businessCategories, businesses, categoryIds, countByCategory } from '@/data/businesses';
+import { photoCredits } from '@/data/photo-credits';
+import { getCopy, localePath, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { makers } = getCopy(locale);
+const categories = categoryIds
+  .filter((category) => category !== 'other')
+  .map((category) => ({ category, count: countByCategory(category) }))
+  .sort((a, b) => b.count - a.count);
+---
+
+<section class="section">
+  <div class="container layout">
+    <div class="photos">
+      <Photo
+        image={bakpiaKitchen}
+        alt={makers.kitchenAlt}
+        caption={makers.kitchenCaption}
+        ratio="2 / 3"
+        position="30% center"
+        sizes="(max-width: 60rem) 60vw, 24rem"
+      />
+      <Photo
+        image={tailor}
+        alt={makers.tailorAlt}
+        caption={makers.tailorCaption}
+        credit={photoCredits.tailor}
+        ratio="4 / 5"
+        position="48% center"
+        sizes="(max-width: 60rem) 40vw, 18rem"
+      />
+    </div>
+
+    <div class="text">
+      <h2>{makers.title}</h2>
+      <p class="lead">{makers.lead(String(businesses.length))}</p>
+      <ul>
+        {
+          categories.map(({ category, count }) => (
+            <li>
+              <a href={localePath(locale, `/umkm/?jenis=${category}`)}>
+                <span>{businessCategories[category][locale]}</span>
+                <span class="tabular">{count}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <Button href={localePath(locale, '/umkm/')}>{makers.action}</Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: center;
+  }
+
+  .photos {
+    display: grid;
+    grid-template-columns: 4fr 3fr;
+    gap: clamp(0.875rem, 1.6vw, 1.5rem);
+    align-items: end;
+  }
+
+  .lead {
+    margin-block: 1.25rem 1.5rem;
+  }
+
+  ul {
+    margin-bottom: 2rem;
+  }
+
+  li {
+    border-bottom: 1px solid var(--line);
+  }
+
+  li a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.5625rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  li a span:first-child {
+    transition: transform 240ms var(--ease-out);
+  }
+
+  li a:hover span:first-child {
+    color: var(--accent-text);
+    transform: translateX(0.5rem);
+  }
+
+  li .tabular {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1.3;
+  }
+
+  @media (max-width: 60rem) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+
+    .text {
+      order: -1;
+    }
+  }
+</style>

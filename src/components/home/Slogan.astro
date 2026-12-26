@@ -1,0 +1,96 @@
+---
+import paradeBanner from '@/assets/photos/parade-banner.jpg';
+import Photo from '@/components/ui/Photo.astro';
+import { getCopy, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { slogan } = getCopy(Astro.props.locale);
+---
+
+<section class="section">
+  <div class="container layout">
+    <Photo
+      image={paradeBanner}
+      alt={slogan.photoAlt}
+      caption={slogan.photoCaption}
+      ratio="3 / 2"
+      sizes="(max-width: 56rem) 100vw, 44rem"
+    />
+    <div class="text">
+      <h2>{slogan.title}</h2>
+      <p>{slogan.story}</p>
+      <dl>
+        {
+          slogan.facts.map(({ value, label }) => (
+            <div>
+              <dt>{label}</dt>
+              <dd class="tabular">{value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+
+  .text p {
+    max-width: 34rem;
+    margin-top: 1.25rem;
+    color: var(--ink-soft);
+  }
+
+  dl {
+    max-width: 34rem;
+    margin-top: 2rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  dl div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding-block: 0.5rem;
+  }
+
+  dl div + div {
+    border-top: 1px solid rgb(20 35 63 / 0.18);
+  }
+
+  dt {
+    font-size: var(--step-small);
+    line-height: 1.4;
+  }
+
+  dt::first-letter {
+    text-transform: uppercase;
+  }
+
+  dd {
+    font-family: var(--font-display);
+    font-size: 1.625rem;
+    font-weight: 650;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 56rem) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
