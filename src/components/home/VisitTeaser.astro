@@ -1,4 +1,5 @@
 ---
+import Cyclist from '@/components/scene/Cyclist.astro';
 import Button from '@/components/ui/Button.astro';
 import { contact } from '@/data/contact';
 import { getCopy, localePath, type Locale } from '@/i18n';
@@ -11,7 +12,7 @@ const { locale } = Astro.props;
 const { visitTeaser } = getCopy(locale);
 ---
 
-<section class="section section--band">
+<section class="section section--band visit">
   <div class="container layout">
     <div>
       <h2>{visitTeaser.title}</h2>
@@ -25,9 +26,60 @@ const { visitTeaser } = getCopy(locale);
       <Button href={localePath(locale, '/kunjungan/')}>{visitTeaser.guide}</Button>
     </div>
   </div>
+  <div class="container ride" aria-hidden="true"><div class="rider"><Cyclist /></div></div>
 </section>
 
 <style>
+  /* Pesepeda dari beranda sampai di tepi desa: jalannya mengikuti guliran halaman. */
+  .visit {
+    --rider: #c5d1e0;
+    --trouser: #6d92c4;
+    --trouser-back: #47699b;
+
+    padding-bottom: 0;
+    view-timeline: --visit;
+  }
+
+  .ride {
+    margin-top: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .rider {
+    width: clamp(4.5rem, 8vw, 6.5rem);
+  }
+
+  .rider :global(.wheel) {
+    animation: none;
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .ride,
+      .rider :global(.wheel) {
+        animation-duration: auto;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --visit;
+        animation-range: cover 10% cover 75%;
+      }
+
+      .ride {
+        animation-name: arrive;
+      }
+
+      .rider :global(.wheel) {
+        animation-name: roll;
+        animation-iteration-count: 4;
+      }
+    }
+  }
+
+  @keyframes arrive {
+    to {
+      transform: translateX(50%);
+    }
+  }
+
   .layout {
     display: grid;
     grid-template-columns: 7fr 5fr;

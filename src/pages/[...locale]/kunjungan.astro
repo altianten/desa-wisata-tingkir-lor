@@ -27,7 +27,7 @@ const contactRows = [
 ---
 
 <BaseLayout locale={locale} title={visit.title} description={visit.lead}>
-  <PageIntro title={visit.title} lead={visit.lead} />
+  <PageIntro title={visit.title} lead={visit.lead} quilt="visit" />
 
   <section class="section--band contact">
     <div class="container layout">
@@ -149,20 +149,8 @@ const contactRows = [
   }
 
   .arrival > div {
-    position: relative;
-    padding: 0 0 1.75rem 2rem;
-  }
-
-  .arrival > div::before {
-    content: '';
-    position: absolute;
-    inset: 0.5rem auto -0.5rem 0.375rem;
-    width: 2px;
-    background: var(--accent-text);
-  }
-
-  .arrival > div:last-child::before {
-    bottom: 1.75rem;
+    padding-block: 1.125rem;
+    border-top: 1px solid var(--line);
   }
 
   dt {

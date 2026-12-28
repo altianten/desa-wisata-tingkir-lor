@@ -13,7 +13,7 @@ const PAGE_SIZE = 12;
 ---
 
 <BaseLayout locale={locale} title={nav.news} description={news.lead}>
-  <PageIntro title={news.title} lead={news.lead} />
+  <PageIntro title={news.title} lead={news.lead} quilt="news" />
 
   <div class="container news" data-news data-page-size={PAGE_SIZE}>
     <div class="topics" role="group" aria-label={news.filterLabel}>
@@ -26,6 +26,7 @@ const PAGE_SIZE = 12;
         ))
       }
     </div>
+    <h2 class="visually-hidden">{news.listTitle}</h2>
     <NewsList locale={locale} articles={newsArticles} visibleCount={PAGE_SIZE} />
     <button class="load-more" type="button" data-load-more>{news.loadMore}</button>
   </div>

@@ -1,0 +1,29 @@
+---
+/** Anyaman kain untuk mengisi petak perca. `id` menjaga nama pola tetap unik di satu halaman. */
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+---
+
+<pattern id={`${id}-stripe`} width="10" height="10" patternUnits="userSpaceOnUse">
+  <path d="M2.5 0v10M5.5 0v10"></path>
+</pattern>
+<pattern id={`${id}-check`} width="20" height="20" patternUnits="userSpaceOnUse">
+  <path d="M0 5h20M0 15h20M5 0v20M15 0v20"></path>
+</pattern>
+<pattern id={`${id}-dot`} width="14" height="14" patternUnits="userSpaceOnUse">
+  <circle cx="4" cy="4" r="1.7"></circle><circle cx="11" cy="11" r="1.7"></circle>
+</pattern>
+
+<style>
+  path {
+    stroke: rgb(20 34 58 / 0.12);
+    stroke-width: 1.4;
+  }
+
+  circle {
+    fill: rgb(20 34 58 / 0.16);
+  }
+</style>

@@ -151,6 +151,7 @@ export const en: Copy = {
   news: {
     title: 'Village news',
     lead: 'From the big harvest to drumblek practice, a record of village life since 2019.',
+    listTitle: 'News list',
     filterLabel: 'Choose a topic',
     allTopics: 'All',
     loadMore: 'Show more',

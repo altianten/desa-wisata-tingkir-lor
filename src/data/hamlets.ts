@@ -29,7 +29,7 @@ export const hamlets: Hamlet[] = [
     name: 'Dukuh',
     rw: 2,
     population: { male: 313, female: 330 },
-    label: { x: 454, y: 207 },
+    label: { x: 457, y: 202 },
     outline:
       'M475 149L470 149L455 159L454 172L446 187L433 187L433 212L427 221L423 265L416 286L437 286L443 274L452 272L455 264L461 264L483 182L488 175L484 157Z',
   },
@@ -38,7 +38,7 @@ export const hamlets: Hamlet[] = [
     name: 'Ngentak',
     rw: 3,
     population: { male: 280, female: 251 },
-    label: { x: 415, y: 193 },
+    label: { x: 399, y: 197 },
     outline:
       'M433 164L413 163L403 183L373 182L373 192L368 194L366 228L361 229L361 259L391 258L390 216L395 210L430 208Z',
   },

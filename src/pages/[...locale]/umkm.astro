@@ -15,7 +15,7 @@ const hamletNames = new Map(hamlets.map(({ id, name }) => [id, name]));
 ---
 
 <BaseLayout locale={locale} title={nav.businesses} description={directory.lead}>
-  <PageIntro title={directory.title} lead={directory.lead} />
+  <PageIntro title={directory.title} lead={directory.lead} quilt="makers" />
 
   <div class="container" data-directory data-page-size={PAGE_SIZE}>
     <form class="filters" role="search" data-filters>

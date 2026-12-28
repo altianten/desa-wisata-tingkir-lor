@@ -55,7 +55,7 @@ const gallery: { image: ImageMetadata; caption: Localized }[] = [
 ---
 
 <BaseLayout locale={locale} title={nav.explore} description={explore.lead}>
-  <PageIntro title={explore.title} lead={explore.lead} />
+  <PageIntro title={explore.title} lead={explore.lead} quilt="explore" />
 
   {
     attractions.map(({ id, title, paragraphs, places, photos }) => (

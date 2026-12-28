@@ -8,7 +8,7 @@ const { notFound } = getCopy(defaultLocale);
 ---
 
 <BaseLayout locale={defaultLocale} title={notFound.title}>
-  <PageIntro title={notFound.title} lead={notFound.text}>
+  <PageIntro title={notFound.title} lead={notFound.text} quilt="lost">
     <p class="action"><Button href={localePath(defaultLocale, '/')}>{notFound.action}</Button></p>
   </PageIntro>
 </BaseLayout>

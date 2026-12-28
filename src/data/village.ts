@@ -32,8 +32,8 @@ export const religion: LabelledValue[] = [
 ];
 
 export const communityGroups = [
-  { name: 'Kelompok Tani Joko Tingkir I', address: 'RT 2 RW 2', members: 30 },
-  { name: 'Kelompok Tani Joko Tingkir II', address: 'RT 2 RW 5', members: 14 },
+  { name: 'Kelompok Tani Joko Tingkir\u00a0I', address: 'RT 2 RW 2', members: 30 },
+  { name: 'Kelompok Tani Joko Tingkir\u00a0II', address: 'RT 2 RW 5', members: 14 },
   { name: 'Kelompok Tani Suko Laras', address: 'RT 2 RW 3', members: 19 },
   { name: 'Kelompok Tani Sri Mulih', address: 'RT 1 RW 6', members: 30 },
   { name: 'Kelompok Tani Maju Makmur', address: 'RT 1 RW 1', members: 17 },

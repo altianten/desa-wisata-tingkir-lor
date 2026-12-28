@@ -118,7 +118,11 @@ function createExcerpt(paragraphs) {
     .replace(/^tingkir( lor)?\s*[,–-]\s*/i, '')
     .replace(/^(senin|selasa|rabu|kamis|jum.?at|sabtu|minggu)?,?\s*(tanggal\s*)?\d{1,2}\s\p{L}+\s\d{4}[\s.,–-]*/iu, '');
   const sentence = text.charAt(0).toUpperCase() + text.slice(1);
-  return sentence.length <= 170 ? sentence : `${sentence.slice(0, 168).replace(/\s\S*$/, '')}…`;
+  if (sentence.length <= 170) return sentence;
+
+  const words = sentence.slice(0, 168).replace(/\s\S*$/, '');
+  // Jangan berhenti di tanda baca atau kata sambung ("dan…", "2026 –…").
+  return `${words.replace(/(?:[\s.,;:“”"–-]+|\s(?:dan|atau|yang|di|ke|dari|untuk|dengan|pada))+$/iu, '')}…`;
 }
 
 /** Situs lama kadang menautkan foto yang sama dalam beberapa ukuran; simpan satu saja. */

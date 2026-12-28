@@ -1,50 +1,101 @@
 ---
-/** Selimut perca kecil di judul halaman: Merbabu, matahari, dan petak sawah. */
-const tiles = [
-  { cloth: 'plain', weave: 'check' },
-  { cloth: 'plain', weave: 'check' },
-  { cloth: 'sky', weave: 'stripe' },
-  { cloth: 'water', weave: 'dot' },
-  { cloth: 'leaf', weave: 'stripe' },
-  { cloth: 'straw', weave: 'check' },
-  { cloth: 'forest', weave: 'dot' },
-  { cloth: 'indigo', weave: 'stripe' },
-];
-const TILE = 100;
-const COLUMNS = 4;
-const patches = tiles.map((tile, index) => ({
-  ...tile,
-  x: (index % COLUMNS) * TILE,
-  y: Math.floor(index / COLUMNS) * TILE,
+import Motif, { type MotifName } from '@/components/ui/Motif.astro';
+import Weaves from '@/components/ui/Weaves.astro';
+
+export type QuiltName = 'explore' | 'makers' | 'news' | 'visit' | 'services' | 'village' | 'lost';
+
+interface Props {
+  name: QuiltName;
+}
+
+type Cloth = 'plain' | 'sky' | 'water' | 'leaf' | 'straw' | 'forest' | 'indigo';
+
+interface Design {
+  /** Gambar utama di petak besar, dan warna kainnya. */
+  motif: MotifName;
+  cloth: Cloth;
+  side: 'left' | 'right';
+  /** Empat petak kecil: kiri atas, kanan atas, kiri bawah, kanan bawah. */
+  patches: [Cloth, Cloth, Cloth, Cloth];
+  /** Petak kecil yang dijahit dari dua segitiga, dan warna segitiganya. */
+  fold: { patch: number; cloth: Cloth };
+  accent: { patch: number; motif: MotifName };
+}
+
+/** Tiap halaman punya selimutnya sendiri, dengan gambar yang menceritakan isinya. */
+const designs: Record<QuiltName, Design> = {
+  explore: {
+    motif: 'peaks', cloth: 'sky', side: 'left',
+    patches: ['straw', 'water', 'leaf', 'indigo'],
+    fold: { patch: 3, cloth: 'straw' }, accent: { patch: 1, motif: 'rice' },
+  },
+  makers: {
+    motif: 'spool', cloth: 'water', side: 'right',
+    patches: ['indigo', 'plain', 'straw', 'forest'],
+    fold: { patch: 0, cloth: 'sky' }, accent: { patch: 3, motif: 'button' },
+  },
+  news: {
+    motif: 'kentongan', cloth: 'straw', side: 'left',
+    patches: ['sky', 'indigo', 'forest', 'plain'],
+    fold: { patch: 1, cloth: 'leaf' }, accent: { patch: 0, motif: 'joglo' },
+  },
+  visit: {
+    motif: 'bicycle', cloth: 'leaf', side: 'right',
+    patches: ['sky', 'straw', 'forest', 'indigo'],
+    fold: { patch: 3, cloth: 'water' }, accent: { patch: 0, motif: 'peaks' },
+  },
+  services: {
+    motif: 'letter', cloth: 'sky', side: 'left',
+    patches: ['forest', 'straw', 'indigo', 'water'],
+    fold: { patch: 2, cloth: 'leaf' }, accent: { patch: 3, motif: 'joglo' },
+  },
+  village: {
+    motif: 'joglo', cloth: 'leaf', side: 'right',
+    patches: ['straw', 'sky', 'indigo', 'forest'],
+    fold: { patch: 0, cloth: 'forest' }, accent: { patch: 1, motif: 'peaks' },
+  },
+  lost: {
+    motif: 'button', cloth: 'water', side: 'left',
+    patches: ['sky', 'plain', 'leaf', 'straw'],
+    fold: { patch: 3, cloth: 'forest' }, accent: { patch: 0, motif: 'bicycle' },
+  },
+};
+
+const PATCH = 100;
+const weaves = ['check', 'dot', 'stripe', 'check'];
+const { motif, cloth, side, patches, fold, accent } = designs[Astro.props.name];
+const mainX = side === 'left' ? 0 : 2 * PATCH;
+const patchesX = side === 'left' ? 2 * PATCH : 0;
+const smallPatches = patches.map((patchCloth, index) => ({
+  cloth: patchCloth,
+  weave: weaves[index],
+  x: patchesX + (index % 2) * PATCH,
+  y: Math.floor(index / 2) * PATCH,
 }));
+const foldAt = smallPatches[fold.patch];
+const accentAt = smallPatches[accent.patch];
 ---
 
 <svg class="quilt" viewBox="0 0 400 200" aria-hidden="true">
-  <defs>
-    <pattern id="quilt-stripe" width="10" height="10" patternUnits="userSpaceOnUse">
-      <path d="M2.5 0v10M5.5 0v10"></path>
-    </pattern>
-    <pattern id="quilt-check" width="20" height="20" patternUnits="userSpaceOnUse">
-      <path d="M0 5h20M0 15h20M5 0v20M15 0v20"></path>
-    </pattern>
-    <pattern id="quilt-dot" width="14" height="14" patternUnits="userSpaceOnUse">
-      <circle cx="4" cy="4" r="1.7"></circle><circle cx="11" cy="11" r="1.7"></circle>
-    </pattern>
-  </defs>
+  <defs><Weaves id="quilt" /></defs>
+
+  <rect class={cloth} x={mainX} width={2 * PATCH} height={2 * PATCH}></rect>
+  <rect x={mainX} width={2 * PATCH} height={2 * PATCH} fill="url(#quilt-check)"></rect>
   {
-    patches.map(({ cloth, weave, x, y }) => (
+    smallPatches.map((patch) => (
       <>
-        <rect class={cloth} x={x} y={y} width={TILE} height={TILE} />
-        <rect x={x} y={y} width={TILE} height={TILE} fill={`url(#quilt-${weave})`} />
+        <rect class={patch.cloth} x={patch.x} y={patch.y} width={PATCH} height={PATCH} />
+        <rect x={patch.x} y={patch.y} width={PATCH} height={PATCH} fill={`url(#quilt-${patch.weave})`} />
       </>
     ))
   }
-  <rect class="stitch" x="6" y="6" width="188" height="88"></rect>
-  <path class="indigo" d="M0 100 82 20l22 22 26-28 70 86z"></path>
-  <circle class="straw" cx="250" cy="50" r="27"></circle>
-  <path class="straw" d="M300 200 400 100V200z"></path>
-  {/* Dua petak pertama menyatu menjadi latar gunung, jahitannya digambar di atas. */}
-  {patches.slice(2).map(({ x, y }) => <rect class="stitch" x={x + 6} y={y + 6} width={TILE - 12} height={TILE - 12} />)}
+  <path class={fold.cloth} d={`M${foldAt.x} ${foldAt.y + PATCH}L${foldAt.x + PATCH} ${foldAt.y}v${PATCH}z`}></path>
+
+  <g transform={`translate(${mainX} 0) scale(2)`}><Motif name={motif} /></g>
+  <g transform={`translate(${accentAt.x + 14} ${accentAt.y + 14}) scale(0.72)`}><Motif name={accent.motif} /></g>
+
+  <rect class="stitch" x={mainX + 6} y="6" width={2 * PATCH - 12} height={2 * PATCH - 12}></rect>
+  {smallPatches.map(({ x, y }) => <rect class="stitch" x={x + 6} y={y + 6} width={PATCH - 12} height={PATCH - 12} />)}
 </svg>
 
 <style>
@@ -60,15 +111,6 @@ const patches = tiles.map((tile, index) => ({
   .straw { fill: var(--cloth-straw); }
   .forest { fill: var(--cloth-forest); }
   .indigo { fill: var(--cloth-indigo); }
-
-  pattern path {
-    stroke: rgb(20 34 58 / 0.12);
-    stroke-width: 1.4;
-  }
-
-  pattern circle {
-    fill: rgb(20 34 58 / 0.16);
-  }
 
   .stitch {
     fill: none;

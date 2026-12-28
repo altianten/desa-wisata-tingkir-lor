@@ -41,6 +41,7 @@
   --cloth-straw: #f3d463;
   --cloth-leaf: #a3bf6b;
   --cloth-forest: #4f8560;
+  --cloth-ink: #14233f;
 
   --font-display: 'Anek Latin Variable', 'Arial Narrow', sans-serif;
   --font-body: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
@@ -95,4 +96,5 @@
   --cloth-straw: #c2a53f;
   --cloth-leaf: #6b8646;
   --cloth-forest: #356048;
+  --cloth-ink: #0c1423;
 }

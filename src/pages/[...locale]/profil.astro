@@ -39,7 +39,7 @@ const residentsByHamlet = hamlets.map(({ name, population }) => ({
 ---
 
 <BaseLayout locale={locale} title={nav.village} description={village.lead}>
-  <PageIntro title={village.title} lead={village.lead} />
+  <PageIntro title={village.title} lead={village.lead} quilt="village" />
 
   <section class="container split">
     <Photo

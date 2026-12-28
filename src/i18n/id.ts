@@ -149,6 +149,7 @@ export const id = {
   news: {
     title: 'Kabar desa',
     lead: 'Dari panen raya sampai latihan drumblek, inilah catatan kegiatan warga sejak 2019.',
+    listTitle: 'Daftar kabar',
     filterLabel: 'Pilih topik',
     allTopics: 'Semua',
     loadMore: 'Tampilkan lebih banyak',
@@ -201,7 +202,7 @@ export const id = {
     landTotal: 'dari 177,3 hektare',
     populationTitle: 'Penduduk',
     populationText: (total: string, male: string, female: string) =>
-      `${total} jiwa per 30 Juni 2018: ${male} laki-laki dan ${female} perempuan.`,
+      `${total} jiwa per 30 Juni 2018: ${male} laki-\u2060laki dan ${female} perempuan.`,
     byHamlet: 'Menurut dusun',
     byEducation: 'Menurut pendidikan',
     byReligion: 'Menurut agama',

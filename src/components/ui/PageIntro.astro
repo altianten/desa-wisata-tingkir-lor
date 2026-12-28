@@ -1,12 +1,13 @@
 ---
-import Quilt from '@/components/ui/Quilt.astro';
+import Quilt, { type QuiltName } from '@/components/ui/Quilt.astro';
 
 interface Props {
   title: string;
   lead: string;
+  quilt: QuiltName;
 }
 
-const { title, lead } = Astro.props;
+const { title, lead, quilt } = Astro.props;
 ---
 
 <header class="container page-intro">
@@ -15,7 +16,7 @@ const { title, lead } = Astro.props;
     <p class="lead">{lead}</p>
     <slot />
   </div>
-  <div class="quilt"><Quilt /></div>
+  <div class="quilt"><Quilt name={quilt} /></div>
 </header>
 
 <style>

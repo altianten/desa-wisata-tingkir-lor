@@ -1,0 +1,52 @@
+---
+import Weaves from '@/components/ui/Weaves.astro';
+
+/** Kelim perca sebelum kaki halaman, berulang selebar layar. */
+const HEIGHT = 48;
+const strips = [
+  { cloth: 'leaf', width: 150, weave: 'stripe' },
+  { cloth: 'indigo', width: 70, weave: 'dot' },
+  { cloth: 'straw', width: 110, weave: 'check' },
+  { cloth: 'sky', width: 160, weave: 'stripe' },
+  { cloth: 'forest', width: 90, weave: 'dot' },
+  { cloth: 'plain', width: 120, weave: 'check' },
+  { cloth: 'water', width: 80, weave: 'stripe' },
+  { cloth: 'indigo', width: 130, weave: 'check' },
+  { cloth: 'leaf', width: 60, weave: 'dot' },
+  { cloth: 'straw', width: 140, weave: 'stripe' },
+  { cloth: 'forest', width: 100, weave: 'check' },
+  { cloth: 'sky', width: 70, weave: 'dot' },
+];
+const placed = strips.map((strip, index) => ({
+  ...strip,
+  x: strips.slice(0, index).reduce((sum, { width }) => sum + width, 0),
+}));
+const repeat = strips.reduce((sum, { width }) => sum + width, 0);
+---
+
+<svg class="hem" width="100%" height={HEIGHT} aria-hidden="true">
+  <defs>
+    <Weaves id="hem" />
+    <pattern id="hem-strips" width={repeat} height={HEIGHT} patternUnits="userSpaceOnUse">
+      {
+        placed.map(({ cloth, width, weave, x }) => (
+          <>
+            <rect x={x} width={width} height={HEIGHT} style={`fill: var(--cloth-${cloth})`} />
+            <rect x={x} width={width} height={HEIGHT} fill={`url(#hem-${weave})`} />
+          </>
+        ))
+      }
+      <path class="stitch" d={`M0 7H${repeat}M0 ${HEIGHT - 7}H${repeat}`}></path>
+    </pattern>
+  </defs>
+  <rect width="100%" height={HEIGHT} fill="url(#hem-strips)"></rect>
+</svg>
+
+<style>
+  .stitch {
+    stroke: #ffffff;
+    stroke-dasharray: 6 4;
+    stroke-width: 1.2;
+    opacity: 0.6;
+  }
+</style>
