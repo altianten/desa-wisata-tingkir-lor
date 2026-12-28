@@ -39,6 +39,17 @@ export const en: Copy = {
       storm: 'thunderstorm',
     },
   },
+  ramadan: {
+    greetings: {
+      fasting: 'Ramadan is here.',
+      iftar: 'Time to break the fast.',
+      suhoor: 'It’s suhoor time.',
+      countdown: 'Sunset is around {time} WIB, in {remaining}.',
+      hours: '#\u00a0h',
+      minutes: '#\u00a0min',
+    },
+    market: 'Cengek snack market, busy from 3 pm',
+  },
   slogan: {
     title: 'What are kathok kolor?',
     story:

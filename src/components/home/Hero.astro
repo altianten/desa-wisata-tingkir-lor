@@ -1,4 +1,5 @@
 ---
+import RamadanNotice from '@/components/home/RamadanNotice.astro';
 import Landscape from '@/components/scene/Landscape.astro';
 import SceneBar from '@/components/scene/SceneBar.astro';
 import Button from '@/components/ui/Button.astro';
@@ -13,6 +14,7 @@ const { hero } = getCopy(locale);
 ---
 
 <section class="hero" data-scene data-period="day" data-weather="partly">
+  <RamadanNotice locale={locale} />
   <div class="view">
     <Landscape />
     <div class="container text">
@@ -76,6 +78,13 @@ const { hero } = getCopy(locale);
     flex-wrap: wrap;
     gap: 0.75rem;
     margin-top: 1.75rem;
+  }
+
+  /* Beri tempat untuk baris ucapan supaya pemandangan tetap muat di layar pertama. */
+  @media (min-width: 48.01rem) {
+    :global([data-season='ramadan']) .view {
+      min-height: clamp(38rem, calc(100svh - var(--header-height) - 7rem), 62rem);
+    }
   }
 
   /* Di layar sempit pemandangan turun ke bawah teks, langitnya tetap menyambung. */

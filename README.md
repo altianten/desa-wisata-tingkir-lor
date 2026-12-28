@@ -63,6 +63,14 @@ Pemandangan di beranda mengikuti jam (WIB), cuaca, dan fase bulan di Tingkir Lor
 - Fase bulan dihitung dari tanggal di `src/lib/moon.ts`, tanpa layanan luar. Tambahkan `&tanggal=2026-12-31` untuk melihat bulan di tanggal lain.
 - Untuk mencoba suasana lain, buka misalnya `/?jam=22:00&cuaca=rain`. Pilihan cuaca: `clear`, `partly`, `cloudy`, `fog`, `rain`, `storm`.
 
+## Tema Ramadan
+
+Selama bulan puasa, tema Ramadan menyala sendiri di semua halaman: bidang nila menjadi hijau tua dan kelim kaki halaman bergambar bulan sabit. Di beranda muncul masjid, lentera, ucapan, dan hitung mundur magrib.
+
+- Tanggal mulai dan berakhirnya ada di `src/data/ramadan.ts` dan masih perkiraan. Sesuaikan setelah sidang isbat.
+- Waktu magrib dihitung dari matahari terbenam di Tingkir Lor ditambah tiga menit, jadi sifatnya perkiraan, bukan jadwal salat resmi.
+- Untuk melihatnya di luar Ramadan, buka `/?tanggal=2027-02-15&jam=17:45`.
+
 ## Rancangan
 
 Tiga warna: biru nila (`--ink`, bidang `.section--band`) untuk teks dan bidang gelap, hijau padi (`--accent-text`, `--bar`) untuk tautan, garis rute, dan data, serta kuning kunyit (`--accent`, `--highlight`) sebagai aksen tombol dan angka penting. Kuning tidak dipakai untuk teks di latar terang. Latarnya gading. Oranye dan merah tidak dipakai. Semua token ada di `src/styles/tokens.css`; di dalam `.section--band` tokennya diganti, jadi komponen apa pun langsung menyesuaikan.

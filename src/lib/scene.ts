@@ -16,8 +16,37 @@ export interface CurrentWeather extends SunTimes {
 const MINUTES_PER_DAY = 24 * 60;
 const WIB_OFFSET_MINUTES = 7 * 60;
 
-/** Dipakai bila data cuaca tidak tersedia. Sepanjang tahun selisihnya hanya belasan menit. */
-export const TYPICAL_SUN_TIMES: SunTimes = { sunrise: 5 * 60 + 35, sunset: 17 * 60 + 45 };
+const LATITUDE = -7.355;
+const LONGITUDE = 110.525;
+const RADIAN = Math.PI / 180;
+
+/** Waktu terbit dan terbenam di Tingkir Lor dari rumus NOAA; selisihnya sekitar satu menit. */
+export function getSunTimes(date: Date): SunTimes {
+  const dayOfYear = (date.getTime() - Date.UTC(date.getUTCFullYear(), 0, 1)) / 86_400_000;
+  const angle = (2 * Math.PI * dayOfYear) / 365;
+  const equationOfTime =
+    229.18 *
+    (0.000075 +
+      0.001868 * Math.cos(angle) -
+      0.032077 * Math.sin(angle) -
+      0.014615 * Math.cos(2 * angle) -
+      0.040849 * Math.sin(2 * angle));
+  const declination =
+    0.006918 -
+    0.399912 * Math.cos(angle) +
+    0.070257 * Math.sin(angle) -
+    0.006758 * Math.cos(2 * angle) +
+    0.000907 * Math.sin(2 * angle);
+  const latitude = LATITUDE * RADIAN;
+  const halfDay =
+    Math.acos(
+      Math.cos(90.833 * RADIAN) / (Math.cos(latitude) * Math.cos(declination)) -
+        Math.tan(latitude) * Math.tan(declination),
+    ) / RADIAN;
+  const noon = 720 - 4 * LONGITUDE - equationOfTime + WIB_OFFSET_MINUTES;
+
+  return { sunrise: Math.round(noon - 4 * halfDay), sunset: Math.round(noon + 4 * halfDay) };
+}
 
 export const minutesInWib = (date: Date) =>
   (date.getUTCHours() * 60 + date.getUTCMinutes() + WIB_OFFSET_MINUTES) % MINUTES_PER_DAY;

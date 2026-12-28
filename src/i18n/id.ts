@@ -37,6 +37,17 @@ export const id = {
       storm: 'hujan petir',
     },
   },
+  ramadan: {
+    greetings: {
+      fasting: 'Selamat berpuasa.',
+      iftar: 'Selamat berbuka puasa.',
+      suhoor: 'Selamat sahur.',
+      countdown: 'Magrib sekitar {time} WIB, {remaining} lagi.',
+      hours: '#\u00a0jam',
+      minutes: '#\u00a0menit',
+    },
+    market: 'Pasar takjil Cengek, ramai mulai 15.00',
+  },
   slogan: {
     title: 'Kathok kolor itu apa?',
     story:

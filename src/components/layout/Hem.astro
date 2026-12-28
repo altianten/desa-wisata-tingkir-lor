@@ -38,11 +38,37 @@ const repeat = strips.reduce((sum, { width }) => sum + width, 0);
       }
       <path class="stitch" d={`M0 7H${repeat}M0 ${HEIGHT - 7}H${repeat}`}></path>
     </pattern>
+    {/* Selama Ramadan, bulan sabit dan bintang dijahitkan di petak nila dan hijau tua. */}
+    <pattern id="hem-ramadan" width={repeat} height={HEIGHT} patternUnits="userSpaceOnUse">
+      {
+        placed
+          .filter(({ cloth }) => cloth === 'indigo' || cloth === 'forest')
+          .map(({ x, width }) => (
+            <g transform={`translate(${x + width / 2} ${HEIGHT / 2})`}>
+              <path d="M2-11a11 11 0 1 0 8 17A9.5 9.5 0 0 1 2-11z" />
+              <path d="M10-8l1.6 3.4 3.7.5-2.7 2.6.7 3.7L10 .4 6.7 2.2l.7-3.7-2.7-2.6 3.7-.5z" />
+            </g>
+          ))
+      }
+    </pattern>
   </defs>
   <rect width="100%" height={HEIGHT} fill="url(#hem-strips)"></rect>
+  <rect class="ramadan" width="100%" height={HEIGHT} fill="url(#hem-ramadan)"></rect>
 </svg>
 
 <style>
+  .ramadan {
+    display: none;
+  }
+
+  :global([data-season='ramadan']) .ramadan {
+    display: block;
+  }
+
+  #hem-ramadan path {
+    fill: var(--cloth-straw);
+  }
+
   .stitch {
     stroke: #ffffff;
     stroke-dasharray: 6 4;

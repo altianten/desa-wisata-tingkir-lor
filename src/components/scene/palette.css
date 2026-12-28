@@ -37,6 +37,10 @@
   --field-edge: #4b7148;
   --field-stitch: #f6f3df;
   --road: #d8d3c3;
+
+  --lantern: #ffe48a;
+  --lantern-pole: #4a4a33;
+  --lantern-light: 0;
 }
 
 [data-scene][data-period='dawn'] {
@@ -114,6 +118,10 @@
   --field-edge: #33482f;
   --field-stitch: #e6d3b8;
   --road: #94848a;
+
+  --lantern: #ffdf80;
+  --lantern-pole: #2b2a2c;
+  --lantern-light: 0.8;
 }
 
 [data-scene][data-period='night'] {
@@ -127,6 +135,10 @@
   --field-edge: #182c23;
   --field-stitch: #93a58c;
   --road: #4a5362;
+
+  --lantern: #ffd966;
+  --lantern-pole: #0f1a1c;
+  --lantern-light: 1;
 }
 
 [data-scene]:is([data-weather='cloudy'], [data-weather='fog']) {

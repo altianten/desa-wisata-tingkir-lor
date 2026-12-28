@@ -1,0 +1,45 @@
+---
+/** Ucapan dan hitung mundur magrib. Hanya terlihat selama Ramadan, diisi scripts/ramadan.ts. */
+import { getCopy, localePath, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { ramadan } = getCopy(locale);
+---
+
+<div class="notice section--band" data-ramadan data-labels={JSON.stringify(ramadan.greetings)}>
+  <div class="container row">
+    <p>
+      <strong data-ramadan-greeting>{ramadan.greetings.fasting}</strong>{' '}
+      <span data-ramadan-time></span>
+    </p>
+    <a class="text-link" href={`${localePath(locale, '/kunjungan/')}#tips`}>{ramadan.market}</a>
+  </div>
+</div>
+
+<style>
+  .notice {
+    display: none;
+    font-size: var(--step-small);
+  }
+
+  :global([data-season='ramadan']) .notice {
+    display: block;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 2rem;
+    padding-block: 0.625rem;
+  }
+
+  strong {
+    color: var(--highlight);
+  }
+</style>

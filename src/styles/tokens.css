@@ -98,3 +98,16 @@
   --cloth-forest: #356048;
   --cloth-ink: #0c1423;
 }
+
+/* Ramadan: bidang nila berganti hijau tua. Aksen dan warna teks tetap. */
+:root[data-season='ramadan'] {
+  --band: #0f3b33;
+  --band-soft: #bbd1c6;
+  --band-line: #2c5f53;
+}
+
+:root[data-season='ramadan'][data-theme='dark'] {
+  --band: #10352f;
+  --band-soft: #aec6bb;
+  --band-line: #2b574d;
+}

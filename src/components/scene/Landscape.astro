@@ -23,6 +23,19 @@ const houses = [
   { x: 1180, y: 574, scale: 1 },
   { x: 1452, y: 572, scale: 0.8 },
 ];
+
+/** Hiasan Ramadan: lentera digantung di tali antara tiang-tiang bambu tepi jalan. */
+const POLE_GAP = 230;
+const ROPE_SAG = 26;
+const POLE_TOP = ROAD.top - 118;
+const poles = [600, 830, 1060, 1290, 1520];
+const lanterns = poles.slice(0, -1).flatMap((x) =>
+  [0.2, 0.5, 0.8].map((position, index) => ({
+    x: x + POLE_GAP * position,
+    y: POLE_TOP + 4 * ROPE_SAG * position * (1 - position),
+    isStar: index === 1,
+  })),
+);
 ---
 
 <div class="landscape" aria-hidden="true">
@@ -108,6 +121,13 @@ const houses = [
         </g>
       ))
     }
+    {/* Masjid beratap tajug bersusun tiga, khas Jawa. */}
+    <g class="ramadan" transform="translate(1012 576)">
+      <path class="house-wall" d="M-56-34H56V6H-56z"></path>
+      <path class="house-roof" d="M-74-32-34-58h68l40 26zM-44-60-20-80h40l24 20zM-24-82 0-108l24 26zM-2-122h4v16h-4z"></path>
+      <circle class="house-window" cy="-124" r="4.5"></circle>
+      <path class="house-window" d="M-44 0v-16a7 7 0 0 1 14 0V0zM30 0v-16a7 7 0 0 1 14 0V0zM-11 6v-22a11 11 0 0 1 22 0V6z"></path>
+    </g>
   </svg>
 
   <div class="mist"></div>
@@ -136,6 +156,39 @@ const houses = [
 
     <rect class="road" x="-10" y={ROAD.top} width={SCENE_WIDTH + 20} height={ROAD.height}></rect>
     <path class="road-edge" d={`M-10 ${ROAD.top + ROAD.height}H${SCENE_WIDTH + 10}`}></path>
+
+    <g class="ramadan">
+      <defs>
+        <radialGradient id="lantern-glow">
+          <stop offset="0.2" stop-color="var(--lantern)" stop-opacity="0.55"></stop>
+          <stop offset="1" stop-color="var(--lantern)" stop-opacity="0"></stop>
+        </radialGradient>
+      </defs>
+      <path class="pole" d={poles.map((x) => `M${x} ${ROAD.top + 4}V${POLE_TOP - 8}`).join('')}></path>
+      <path
+        class="rope"
+        d={poles
+          .slice(0, -1)
+          .map((x) => `M${x} ${POLE_TOP}q${POLE_GAP / 2} ${2 * ROPE_SAG} ${POLE_GAP} 0`)
+          .join('')}
+      ></path>
+      {
+        lanterns.map(({ x, y, isStar }) => (
+          <g transform={`translate(${x} ${y})`}>
+            <circle class="glow" cy="20" r="46" fill="url(#lantern-glow)" />
+            <path class="rope" d="M0 0v7" />
+            {isStar ? (
+              <path class="lantern" d="M0 5l4.7 10.3 11.3 1.3-8.4 7.6 2.3 11.100L0 29.700l-9.9 5.6 2.3-11.1-8.4-7.6 11.3-1.300z" />
+            ) : (
+              <>
+                <rect class="lantern" x="-10" y="9" width="20" height="24" rx="9" />
+                <path class="lantern-frame" d="M-6 8H6M-6 34H6M0 10v22" />
+              </>
+            )}
+          </g>
+        ))
+      }
+    </g>
   </svg>
 
   <div class="cyclist"><Cyclist /></div>
@@ -269,6 +322,42 @@ const houses = [
     overflow: visible;
     translate: calc(-1 * var(--shift) * var(--unit));
     filter: brightness(var(--weather-light)) saturate(var(--weather-color));
+  }
+
+  .ramadan {
+    display: none;
+  }
+
+  :global([data-season='ramadan']) .ramadan {
+    display: block;
+  }
+
+  .pole,
+  .rope,
+  .lantern-frame {
+    fill: none;
+    stroke: var(--lantern-pole);
+    stroke-linecap: round;
+  }
+
+  .pole {
+    stroke-width: 5;
+  }
+
+  .rope {
+    stroke-width: 1.6;
+  }
+
+  .lantern-frame {
+    stroke-width: 2.4;
+  }
+
+  .lantern {
+    fill: var(--lantern);
+  }
+
+  .glow {
+    opacity: var(--lantern-light);
   }
 
   .smoke {

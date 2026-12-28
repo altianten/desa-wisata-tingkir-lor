@@ -5,6 +5,7 @@ import '@/styles/tokens.css';
 import '@/styles/base.css';
 import SiteFooter from '@/components/layout/SiteFooter.astro';
 import SiteHeader from '@/components/layout/SiteHeader.astro';
+import { ramadanPeriods } from '@/data/ramadan';
 import { getCopy, localePath, locales, stripLocale, type Locale } from '@/i18n';
 import { stripBase, withBase } from '@/lib/url';
 
@@ -47,6 +48,13 @@ const absoluteUrl = (pathname: string) => new URL(pathname, Astro.site).href;
       const savedTheme = localStorage.getItem('tingkirlor:theme');
       const systemTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       document.documentElement.dataset.theme = savedTheme ?? systemTheme;
+    </script>
+    <script is:inline define:vars={{ ramadanPeriods }}>
+      // Tema Ramadan menyala sendiri menurut tanggal WIB (lihat data/ramadan.ts).
+      const wibDate = new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10);
+      const today = new URLSearchParams(location.search).get('tanggal') ?? wibDate;
+      const isRamadan = ramadanPeriods.some(({ start, end }) => today >= start && today <= end);
+      if (isRamadan) document.documentElement.dataset.season = 'ramadan';
     </script>
   </head>
   <body>

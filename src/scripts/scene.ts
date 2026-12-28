@@ -3,19 +3,20 @@
  * Saat dimatikan, pemandangannya tetap: siang di mode terang, malam di mode gelap.
  *
  * Untuk pratinjau, tambahkan misalnya ?jam=22:00&cuaca=rain&tanggal=2026-12-31
- * di alamat beranda.
+ * di alamat beranda. Tanggal di bulan puasa ikut menyalakan tema Ramadan.
  */
 import { CRESCENT_ANGLE, getMoonAngle, getMoonPath } from '@/lib/moon';
 import {
   formatTime,
   getOrbProgress,
   getPeriod,
+  getSunTimes,
   minutesInWib,
   toMinutes,
-  TYPICAL_SUN_TIMES,
   type CurrentWeather,
   type Weather,
 } from '@/lib/scene';
+import { renderRamadan } from '@/scripts/ramadan';
 import { loadWeather } from '@/scripts/weather';
 
 const STORAGE_KEY = 'tingkirlor:scene';
@@ -49,8 +50,14 @@ if (hero) {
   };
 
   const render = () => {
+    const today = hasPreviewDate ? previewDate : new Date();
+    const now = previewTime ? toMinutes(previewTime) : minutesInWib(new Date());
+    // Data cuaca hanya berisi jam matahari hari ini, jadi tanggal pratinjau dihitung sendiri.
+    const sunTimes = (!hasPreviewDate && currentWeather) || getSunTimes(today);
+
     toggle.setAttribute('aria-checked', String(isLive));
     status.hidden = !isLive;
+    renderRamadan(now, sunTimes);
 
     if (!isLive) {
       show(root.dataset.theme === 'dark' ? 'night' : 'day', 'partly', FIXED_ORB_PROGRESS);
@@ -58,8 +65,6 @@ if (hero) {
       return;
     }
 
-    const now = previewTime ? toMinutes(previewTime) : minutesInWib(new Date());
-    const sunTimes = currentWeather ?? TYPICAL_SUN_TIMES;
     const weather =
       previewWeather && previewWeather in weatherLabels
         ? (previewWeather as Weather)
@@ -67,7 +72,7 @@ if (hero) {
     const period = getPeriod(now, sunTimes);
 
     show(period, weather ?? 'partly', getOrbProgress(now, sunTimes, period));
-    moon.setAttribute('d', getMoonPath(getMoonAngle(hasPreviewDate ? previewDate : new Date())));
+    moon.setAttribute('d', getMoonPath(getMoonAngle(today)));
     timeText.textContent = `${formatTime(now)} WIB`;
     weatherText.textContent = weather ? `, ${weatherLabels[weather]}` : '';
   };
