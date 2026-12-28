@@ -38,34 +38,40 @@ const repeat = strips.reduce((sum, { width }) => sum + width, 0);
       }
       <path class="stitch" d={`M0 7H${repeat}M0 ${HEIGHT - 7}H${repeat}`}></path>
     </pattern>
-    {/* Selama Ramadan, bulan sabit dan bintang dijahitkan di petak nila dan hijau tua. */}
-    <pattern id="hem-ramadan" width={repeat} height={HEIGHT} patternUnits="userSpaceOnUse">
+    {/* Selama Ramadan dan Lebaran, petak nila bergambar bulan sabit dan petak hijau tua bergambar ketupat. */}
+    <pattern id="hem-festive" width={repeat} height={HEIGHT} patternUnits="userSpaceOnUse">
       {
         placed
           .filter(({ cloth }) => cloth === 'indigo' || cloth === 'forest')
-          .map(({ x, width }) => (
+          .map(({ x, width, cloth }) => (
             <g transform={`translate(${x + width / 2} ${HEIGHT / 2})`}>
-              <path d="M2-11a11 11 0 1 0 8 17A9.5 9.5 0 0 1 2-11z" />
-              <path d="M10-8l1.6 3.4 3.7.5-2.7 2.6.7 3.7L10 .4 6.7 2.2l.7-3.7-2.7-2.6 3.7-.5z" />
+              {cloth === 'forest' ? (
+                <path transform="rotate(45)" d="M-9-9h6v6h-6zM3-9h6v6H3zM-3-3h6v6h-6zM-9 3h6v6h-6zM3 3h6v6H3z" />
+              ) : (
+                <>
+                  <path d="M2-11a11 11 0 1 0 8 17A9.5 9.5 0 0 1 2-11z" />
+                  <path d="M10-8l1.6 3.4 3.7.5-2.7 2.6.7 3.7L10 .4 6.7 2.2l.7-3.7-2.7-2.6 3.7-.5z" />
+                </>
+              )}
             </g>
           ))
       }
     </pattern>
   </defs>
   <rect width="100%" height={HEIGHT} fill="url(#hem-strips)"></rect>
-  <rect class="ramadan" width="100%" height={HEIGHT} fill="url(#hem-ramadan)"></rect>
+  <rect class="festive" width="100%" height={HEIGHT} fill="url(#hem-festive)"></rect>
 </svg>
 
 <style>
-  .ramadan {
+  .festive {
     display: none;
   }
 
-  :global([data-season='ramadan']) .ramadan {
+  :global([data-season]) .festive {
     display: block;
   }
 
-  #hem-ramadan path {
+  #hem-festive path {
     fill: var(--cloth-straw);
   }
 

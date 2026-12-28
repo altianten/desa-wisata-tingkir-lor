@@ -1,5 +1,5 @@
 ---
-/** Ucapan dan hitung mundur magrib. Hanya terlihat selama Ramadan, diisi scripts/ramadan.ts. */
+/** Ucapan Ramadan dan Lebaran serta hitung mundur magrib, diisi scripts/ramadan.ts. */
 import { getCopy, localePath, type Locale } from '@/i18n';
 
 interface Props {
@@ -26,8 +26,12 @@ const { ramadan } = getCopy(locale);
     font-size: var(--step-small);
   }
 
-  :global([data-season='ramadan']) .notice {
+  :global([data-season]) .notice {
     display: block;
+  }
+
+  :global([data-season='lebaran']) .text-link {
+    display: none;
   }
 
   .row {

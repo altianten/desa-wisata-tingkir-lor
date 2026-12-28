@@ -1,6 +1,7 @@
 ---
 import RamadanNotice from '@/components/home/RamadanNotice.astro';
 import Landscape from '@/components/scene/Landscape.astro';
+import Garland from '@/components/scene/Garland.astro';
 import SceneBar from '@/components/scene/SceneBar.astro';
 import Button from '@/components/ui/Button.astro';
 import { getCopy, localePath, type Locale } from '@/i18n';
@@ -17,6 +18,7 @@ const { hero } = getCopy(locale);
   <RamadanNotice locale={locale} />
   <div class="view">
     <Landscape />
+    <Garland />
     <div class="container text">
       <h1>{hero.title}</h1>
       <p>{hero.lead}</p>
@@ -82,8 +84,14 @@ const { hero } = getCopy(locale);
 
   /* Beri tempat untuk baris ucapan supaya pemandangan tetap muat di layar pertama. */
   @media (min-width: 48.01rem) {
-    :global([data-season='ramadan']) .view {
+    :global([data-season]) .view {
       min-height: clamp(38rem, calc(100svh - var(--header-height) - 7rem), 62rem);
+    }
+  }
+
+  @media (max-width: 60rem) {
+    :global([data-season]) .text {
+      padding-top: 8.5rem;
     }
   }
 

@@ -1,4 +1,4 @@
-/** Mengisi ucapan dan hitung mundur magrib di beranda selama Ramadan. */
+/** Mengisi ucapan Ramadan dan Lebaran serta hitung mundur magrib di beranda. */
 import { formatTime, type SunTimes } from '@/lib/scene';
 
 /** Jeda pengaman yang lazim dipakai jadwal salat setelah matahari terbenam. */
@@ -10,9 +10,19 @@ const SUHOOR_START = 60;
 const notice = document.querySelector<HTMLElement>('[data-ramadan]');
 
 export function renderRamadan(now: number, { sunrise, sunset }: SunTimes) {
-  if (!notice || document.documentElement.dataset.season !== 'ramadan') return;
+  const { season, hijriYear } = document.documentElement.dataset;
+  if (!notice || !season) return;
 
   const labels: Record<string, string> = JSON.parse(notice.dataset.labels!);
+  const greetingText = notice.querySelector('[data-ramadan-greeting]')!;
+  const timeText = notice.querySelector('[data-ramadan-time]')!;
+
+  if (season === 'lebaran') {
+    greetingText.textContent = labels.lebaran.replace('{year}', hijriYear!);
+    timeText.textContent = labels.lebaranWish;
+    return;
+  }
+
   const maghrib = Math.round(sunset) + MAGHRIB_MARGIN;
   const isFasting = now >= sunrise - DAWN_PRAYER_MARGIN && now < maghrib;
   const isSuhoor = now >= SUHOOR_START && now < sunrise - DAWN_PRAYER_MARGIN;
@@ -25,8 +35,8 @@ export function renderRamadan(now: number, { sunrise, sunset }: SunTimes) {
     .filter(Boolean)
     .join(' ');
 
-  notice.querySelector('[data-ramadan-greeting]')!.textContent = greeting;
-  notice.querySelector('[data-ramadan-time]')!.textContent = isFasting
+  greetingText.textContent = greeting;
+  timeText.textContent = isFasting
     ? labels.countdown.replace('{time}', formatTime(maghrib)).replace('{remaining}', countdown)
     : '';
 }

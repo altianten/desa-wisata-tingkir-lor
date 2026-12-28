@@ -1,0 +1,45 @@
+---
+/** Ketupat anyaman janur sebagai kelompok SVG, berpusat di 0,0 dan setinggi sekitar 46 satuan. */
+const CELL = 8;
+const cells = Array.from({ length: 16 }, (_, index) => ({
+  column: index % 4,
+  row: Math.floor(index / 4),
+}));
+---
+
+<g>
+  <path class="tail" d="M0 21c-2 8-9 9-10 18M0 21c1 8 8 10 7 19"></path>
+  <g transform="rotate(45)">
+    <rect class="leaf" x="-17" y="-17" width="34" height="34" rx="3"></rect>
+    {
+      cells
+        .filter(({ column, row }) => (column + row) % 2 === 1)
+        .map(({ column, row }) => (
+          <rect
+            class="weave"
+            x={(column - 2) * CELL}
+            y={(row - 2) * CELL}
+            width={CELL}
+            height={CELL}
+          />
+        ))
+    }
+  </g>
+</g>
+
+<style>
+  .tail {
+    fill: none;
+    stroke: var(--ketupat, #d3dd7c);
+    stroke-linecap: round;
+    stroke-width: 3;
+  }
+
+  .leaf {
+    fill: var(--ketupat, #d3dd7c);
+  }
+
+  .weave {
+    fill: var(--ketupat-weave, #7fa64a);
+  }
+</style>

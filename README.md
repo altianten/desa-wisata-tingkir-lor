@@ -63,13 +63,13 @@ Pemandangan di beranda mengikuti jam (WIB), cuaca, dan fase bulan di Tingkir Lor
 - Fase bulan dihitung dari tanggal di `src/lib/moon.ts`, tanpa layanan luar. Tambahkan `&tanggal=2026-12-31` untuk melihat bulan di tanggal lain.
 - Untuk mencoba suasana lain, buka misalnya `/?jam=22:00&cuaca=rain`. Pilihan cuaca: `clear`, `partly`, `cloudy`, `fog`, `rain`, `storm`.
 
-## Tema Ramadan
+## Tema Ramadan dan Lebaran
 
-Selama bulan puasa, tema Ramadan menyala sendiri di semua halaman: bidang nila menjadi hijau tua dan kelim kaki halaman bergambar bulan sabit. Di beranda muncul masjid, lentera, ucapan, dan hitung mundur magrib.
+Selama bulan puasa, tema Ramadan menyala sendiri di semua halaman: bidang nila menjadi hijau tua dan kelim kaki halaman bergambar bulan sabit dan ketupat. Di beranda muncul masjid, lentera, ketupat, ucapan, dan hitung mundur magrib. Setelah puasa selesai, ucapannya berganti menjadi Idulfitri sampai 8 Syawal.
 
 - Tanggal mulai dan berakhirnya ada di `src/data/ramadan.ts` dan masih perkiraan. Sesuaikan setelah sidang isbat.
 - Waktu magrib dihitung dari matahari terbenam di Tingkir Lor ditambah tiga menit, jadi sifatnya perkiraan, bukan jadwal salat resmi.
-- Untuk melihatnya di luar Ramadan, buka `/?tanggal=2027-02-15&jam=17:45`.
+- Untuk melihatnya di luar Ramadan, buka `/?tanggal=2027-02-15&jam=17:45`, atau `/?tanggal=2027-03-10` untuk Lebaran.
 
 ## Rancangan
 

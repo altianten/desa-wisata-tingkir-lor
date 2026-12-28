@@ -1,0 +1,122 @@
+---
+/** Hiasan yang bergantung di atas pemandangan selama Ramadan dan Lebaran. */
+import Ketupat from './Ketupat.astro';
+
+/** Panjang tali dalam piksel. Yang di tengah lebih pendek supaya puncak Merbabu tidak tertutup. */
+const ornaments = [
+  { kind: 'ketupat', rope: 92 },
+  { kind: 'star', rope: 44 },
+  { kind: 'lantern', rope: 72 },
+  { kind: 'ketupat', rope: 26 },
+  { kind: 'crescent', rope: 52 },
+  { kind: 'lantern', rope: 22 },
+  { kind: 'ketupat', rope: 66 },
+];
+---
+
+<div class="garland" aria-hidden="true">
+  {
+    ornaments.map(({ kind, rope }, index) => (
+      <svg
+        class={`ornament ornament--${kind}`}
+        viewBox={`-32 0 64 ${rope + 72}`}
+        style={{ animationDelay: `${index * -1.3}s` }}
+      >
+        <path class="rope" d={`M0 0V${rope + 4}`} />
+        <g transform={`translate(0 ${rope + 26})`}>
+          {kind === 'ketupat' && <Ketupat />}
+          {kind === 'star' && (
+            <path class="gold" d="M0-20l5.6 13 14.1 1.2-10.7 9.3 3.2 13.8L0 10l-12.2 7.3 3.2-13.8-10.7-9.3 14.1-1.2z" />
+          )}
+          {kind === 'crescent' && (
+            <path class="gold" d="M4-22a22 22 0 1 0 17 32A19 19 0 0 1 4-22z" />
+          )}
+          {kind === 'lantern' && (
+            <>
+              <path class="frame" d="M-9-22H9l5 7h-28zM-14 21h28l-5 7H-9z" />
+              <rect class="gold" x="-14" y="-15" width="28" height="36" />
+              <path class="bars" d="M-14-15v36M14-15v36M0-15c-9 10-9 26 0 36 9-10 9-26 0-36z" />
+            </>
+          )}
+        </g>
+      </svg>
+    ))
+  }
+</div>
+
+<style>
+  .garland {
+    display: none;
+  }
+
+  :global([data-season]) .garland {
+    position: absolute;
+    top: 0;
+    right: 17%;
+    left: 47%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+
+  .ornament {
+    width: 4rem;
+    flex: none;
+    overflow: visible;
+    transform-origin: 50% 0;
+    animation: sway 7s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  .rope,
+  .bars {
+    fill: none;
+    stroke: var(--garland-line);
+    stroke-width: 1.6;
+  }
+
+  .gold {
+    fill: var(--garland-gold);
+    stroke: var(--garland-line);
+    stroke-linejoin: round;
+    stroke-width: 1.2;
+  }
+
+  .frame {
+    fill: var(--garland-line);
+  }
+
+  @keyframes sway {
+    from {
+      transform: rotate(-3deg);
+    }
+    to {
+      transform: rotate(3deg);
+    }
+  }
+
+  /* Di layar sempit hiasannya berbaris di atas judul, lebih kecil dan lebih sedikit. */
+  @media (max-width: 60rem) {
+    :global([data-season]) .garland {
+      right: 1rem;
+      left: 1rem;
+    }
+
+    .ornament {
+      width: 2.75rem;
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .ornament:nth-child(n + 6) {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ornament {
+      animation: none;
+    }
+  }
+</style>

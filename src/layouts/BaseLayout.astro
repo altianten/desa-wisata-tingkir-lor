@@ -50,11 +50,14 @@ const absoluteUrl = (pathname: string) => new URL(pathname, Astro.site).href;
       document.documentElement.dataset.theme = savedTheme ?? systemTheme;
     </script>
     <script is:inline define:vars={{ ramadanPeriods }}>
-      // Tema Ramadan menyala sendiri menurut tanggal WIB (lihat data/ramadan.ts).
+      // Tema Ramadan dan Lebaran menyala sendiri menurut tanggal WIB (lihat data/ramadan.ts).
       const wibDate = new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10);
       const today = new URLSearchParams(location.search).get('tanggal') ?? wibDate;
-      const isRamadan = ramadanPeriods.some(({ start, end }) => today >= start && today <= end);
-      if (isRamadan) document.documentElement.dataset.season = 'ramadan';
+      const period = ramadanPeriods.find(({ start, lebaranEnd }) => today >= start && today <= lebaranEnd);
+      if (period) {
+        document.documentElement.dataset.season = today <= period.end ? 'ramadan' : 'lebaran';
+        document.documentElement.dataset.hijriYear = period.hijriYear;
+      }
     </script>
   </head>
   <body>

@@ -42,6 +42,8 @@ export const id = {
       fasting: 'Selamat berpuasa.',
       iftar: 'Selamat berbuka puasa.',
       suhoor: 'Selamat sahur.',
+      lebaran: 'Selamat Idulfitri {year} H.',
+      lebaranWish: 'Mohon maaf lahir dan batin.',
       countdown: 'Magrib sekitar {time} WIB, {remaining} lagi.',
       hours: '#\u00a0jam',
       minutes: '#\u00a0menit',

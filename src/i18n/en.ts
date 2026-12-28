@@ -44,6 +44,8 @@ export const en: Copy = {
       fasting: 'Ramadan is here.',
       iftar: 'Time to break the fast.',
       suhoor: 'It’s suhoor time.',
+      lebaran: 'Happy Eid, {year} AH.',
+      lebaranWish: 'We ask forgiveness for any wrongs, as is the custom here.',
       countdown: 'Sunset is around {time} WIB, in {remaining}.',
       hours: '#\u00a0h',
       minutes: '#\u00a0min',
